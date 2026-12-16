@@ -1,0 +1,49 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z000000000000000Y",
+  "idempotency_key": "idem-0030",
+  "event_type": "receipt.submitted",
+  "sender_system_id": "hospital-a-cmms-01",
+  "recipient_system_id": "demo-provider-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 2,
+  "occurred_at": "2026-12-07T01:39:00Z",
+  "data": {
+    "receipts": [
+      {
+        "line_ref": "hl-2",
+        "artifacts": [
+          {
+            "artifact_id": "a-sr-0002",
+            "revision": 0
+          }
+        ],
+        "units_returned": true
+      }
+    ],
+    "outcome": "concern",
+    "concern_text": "Canister lid missing on return.",
+    "method": "signed_form",
+    "evidence": [
+      {
+        "file_ref": "f-sf-0009",
+        "file_name": "signed-return-form.pdf",
+        "mime": "application/pdf",
+        "size_bytes": 230112,
+        "sha256": "e46fcb7a83c9777d9fd6d458c02ddd78f00a7f8fbe304a35c73e2df84435819f",
+        "kind": "signed_form"
+      }
+    ],
+    "signer_name": "Carla Santos (fictional)",
+    "signed_date": "2026-12-16",
+    "received_date": "2026-12-16",
+    "actor": {
+      "name": "Carla Santos (fictional)",
+      "designation": "Biomedical Technician",
+      "external_user_ref": "hu-1050",
+      "capacity": "biomed_receiver",
+      "authority_basis": "Designated receiver of provider deliverables"
+    }
+  }
+}

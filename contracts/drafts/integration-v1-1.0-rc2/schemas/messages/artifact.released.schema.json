@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/messages/artifact.released.schema.json",
+  "title": "artifact.released (event, provider to hospital) data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_id",
+    "document_number",
+    "kind",
+    "revision",
+    "template_revision",
+    "issuer",
+    "issued_at",
+    "file"
+  ],
+  "properties": {
+    "artifact_id": {
+      "$ref": "../common.schema.json#/$defs/ref"
+    },
+    "document_number": {
+      "$ref": "../common.schema.json#/$defs/label"
+    },
+    "kind": {
+      "$ref": "../common.schema.json#/$defs/artifact_kind"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "template_revision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "line_ref": {
+      "$ref": "../common.schema.json#/$defs/ref"
+    },
+    "quotation_id": {
+      "$ref": "../common.schema.json#/$defs/ref"
+    },
+    "outcome": {
+      "$ref": "../common.schema.json#/$defs/outcome"
+    },
+    "issuer": {
+      "$ref": "../common.schema.json#/$defs/actor"
+    },
+    "reviewer": {
+      "$ref": "../common.schema.json#/$defs/actor"
+    },
+    "issued_at": {
+      "$ref": "../common.schema.json#/$defs/datetime"
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mime",
+        "size_bytes",
+        "sha256"
+      ],
+      "properties": {
+        "mime": {
+          "const": "application/pdf"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10485760
+        },
+        "sha256": {
+          "$ref": "../common.schema.json#/$defs/sha256"
+        }
+      }
+    },
+    "supersedes": {
+      "$ref": "../common.schema.json#/$defs/artifact_ref"
+    },
+    "amendment_reason": {
+      "$ref": "../common.schema.json#/$defs/optional_text"
+    },
+    "receipt_set": {
+      "$ref": "../common.schema.json#/$defs/receipt_set"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "receipt_set"
+        ]
+      },
+      "then": {
+        "required": [
+          "line_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "receipt_set": {
+            "properties": {
+              "set_kind": {
+                "const": "unit_return"
+              }
+            },
+            "required": [
+              "set_kind"
+            ]
+          }
+        },
+        "required": [
+          "receipt_set"
+        ]
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "receiving_slip"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "receipt_set": {
+            "properties": {
+              "set_kind": {
+                "const": "documents"
+              }
+            },
+            "required": [
+              "set_kind"
+            ]
+          }
+        },
+        "required": [
+          "receipt_set"
+        ]
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "calibration_certificate",
+              "service_report",
+              "service_summary",
+              "completion_acknowledgment"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/messages/artifact.withdrawn.schema.json",
+  "title": "artifact.withdrawn (event, provider to hospital) data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_id",
+    "revision",
+    "reason"
+  ],
+  "properties": {
+    "artifact_id": {
+      "$ref": "../common.schema.json#/$defs/ref"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reason": {
+      "$ref": "../common.schema.json#/$defs/text"
+    }
+  }
+}

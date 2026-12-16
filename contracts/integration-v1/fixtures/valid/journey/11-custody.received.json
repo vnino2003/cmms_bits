@@ -1,0 +1,33 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z000000000000000B",
+  "event_type": "custody.received",
+  "sender_system_id": "demo-provider-01",
+  "recipient_system_id": "hospital-a-cmms-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 1,
+  "occurred_at": "2026-12-07T01:55:00Z",
+  "data": {
+    "items": [
+      {
+        "line_ref": "hl-2",
+        "accessories": "Canister, tubing",
+        "condition": "Housing scratched"
+      }
+    ],
+    "date": "2026-12-10",
+    "received_by": {
+      "name": "Dan Lim (fictional)",
+      "designation": "Service Coordinator",
+      "external_user_ref": "pu-0003",
+      "capacity": "coordinator",
+      "authority_basis": "Provider coordinator"
+    },
+    "handed_over_by_name": "Carla Santos (fictional)",
+    "document": {
+      "artifact_id": "a-rs-0007",
+      "revision": 0
+    }
+  }
+}

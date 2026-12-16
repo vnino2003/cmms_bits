@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/messages/service_case.closed.schema.json",
+  "title": "service_case.closed (event, provider to hospital) data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provider_reference",
+    "closed_at",
+    "lines"
+  ],
+  "properties": {
+    "provider_reference": {
+      "$ref": "../common.schema.json#/$defs/label"
+    },
+    "closed_at": {
+      "$ref": "../common.schema.json#/$defs/datetime"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "line_ref",
+          "final_status"
+        ],
+        "properties": {
+          "line_ref": {
+            "$ref": "../common.schema.json#/$defs/ref"
+          },
+          "final_status": {
+            "enum": [
+              "completed",
+              "closed_with_exception",
+              "cancelled"
+            ]
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 200
+    },
+    "note": {
+      "$ref": "../common.schema.json#/$defs/optional_text"
+    }
+  }
+}

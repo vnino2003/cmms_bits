@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/api/capabilities.schema.json",
+  "title": "GET capabilities response (for the authenticated connection)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provider_system_id",
+    "contract_versions",
+    "commands",
+    "events",
+    "file_limits",
+    "poll_interval_seconds",
+    "event_retention_days",
+    "server_time",
+    "portal_decisions_allowed",
+    "site_refs"
+  ],
+  "properties": {
+    "provider_system_id": {
+      "$ref": "../common.schema.json#/$defs/ref"
+    },
+    "contract_versions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^1\\.[0-9]+$"
+      },
+      "minItems": 1,
+      "maxItems": 10
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "service_request.submitted",
+          "service_request.clarification_response",
+          "service_request.withdrawal_requested",
+          "quotation.decision",
+          "receipt.submitted",
+          "concern.raised"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 50
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "service_request.received",
+          "service_request.clarification_requested",
+          "service_request.declined",
+          "service_request.withdrawal_acknowledged",
+          "service_request.withdrawal_refused",
+          "quotation.issued",
+          "quotation.superseded",
+          "quotation.expired",
+          "visit.scheduled",
+          "custody.received",
+          "custody.returned",
+          "job.progress",
+          "artifact.released",
+          "artifact.withdrawn",
+          "service_case.closed"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 50
+    },
+    "file_limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_bytes",
+        "mime",
+        "max_files_per_message",
+        "file_ref_ttl_hours"
+      ],
+      "properties": {
+        "max_bytes": {
+          "type": "integer"
+        },
+        "mime": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 10
+        },
+        "max_files_per_message": {
+          "type": "integer"
+        },
+        "file_ref_ttl_hours": {
+          "type": "integer"
+        }
+      }
+    },
+    "poll_interval_seconds": {
+      "type": "integer",
+      "minimum": 30
+    },
+    "event_retention_days": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "server_time": {
+      "$ref": "../common.schema.json#/$defs/datetime"
+    },
+    "portal_decisions_allowed": {
+      "type": "boolean"
+    },
+    "site_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "site_ref",
+          "name"
+        ],
+        "properties": {
+          "site_ref": {
+            "$ref": "../common.schema.json#/$defs/ref"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 200
+    }
+  }
+}

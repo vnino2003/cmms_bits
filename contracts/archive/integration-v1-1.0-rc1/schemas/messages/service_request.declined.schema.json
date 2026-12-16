@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/messages/service_request.declined.schema.json",
+  "title": "service_request.declined (event, provider to hospital) data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reason"
+  ],
+  "properties": {
+    "reason": {
+      "$ref": "../common.schema.json#/$defs/text"
+    }
+  }
+}

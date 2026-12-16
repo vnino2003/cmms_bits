@@ -1,0 +1,254 @@
+@import 'tailwindcss';
+/* Inter with its optical-size axis: large headings use the display cut automatically (same package, no new dependency). */
+@import '@fontsource-variable/inter/opsz.css';
+/* Motion tokens, transitions and reduced-motion handling (docs/29 §4). */
+@import './motion.css';
+
+/*
+ * Design system — "clinical precision" (docs/08-DESIGN-SYSTEM-AND-REFERENCES.md).
+ * One action colour (BITS green, measured #008000), a deep green-black brand surface, slightly
+ * green-tinted neutrals, one radius scale (8 / 12 / 16 px). Status colours are used only for
+ * status and always with a text label. "Info" is cyan so it never reads as the accent.
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-brand-950: #07170e;
+  --color-brand-900: #0c2417;
+  --color-brand-800: #12331f;
+  --color-brand-700: #1b4a2d;
+
+  --color-canvas: #f4f6f5;
+  --color-surface: #ffffff;
+  --color-sunken: #edf1ee;
+  --color-line: #e2e7e4;
+  --color-line-strong: #c8d0cb;
+  --color-ink: #121b16;
+  --color-ink-2: #3f4b44;
+  --color-ink-3: #5c6862;
+
+  --color-accent: #008000;
+  --color-accent-hover: #006a00;
+  --color-accent-soft: #e8f4e9;
+  --color-accent-ink: #0a5a12;
+
+  --color-ok: #0f6b52;
+  --color-ok-soft: #e2f3ed;
+  --color-warn: #8f5304;
+  --color-warn-soft: #fcf1e0;
+  --color-bad: #b42318;
+  --color-bad-soft: #fdecea;
+  --color-info: #0e7490;
+  --color-info-soft: #e2f4f7;
+  --color-violet: #6a3bc9;
+  --color-violet-soft: #f1ecfc;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-xs: 0 1px 2px rgb(16 27 21 / 0.05);
+  --shadow-card: 0 1px 2px rgb(16 27 21 / 0.04), 0 2px 8px -2px rgb(16 27 21 / 0.05);
+  --shadow-lift: 0 2px 4px rgb(16 27 21 / 0.04), 0 12px 28px -12px rgb(16 27 21 / 0.18);
+  --shadow-pop: 0 2px 6px rgb(16 27 21 / 0.06), 0 24px 48px -16px rgb(16 27 21 / 0.28);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    font-optical-sizing: auto;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: #cfe8d1;
+  }
+}
+
+button, summary, select { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  /* ---- Fields ---------------------------------------------------------------------------- */
+  .field-input,
+  .input {
+    @apply w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-[14.5px] text-ink shadow-xs placeholder:text-ink-3/80
+      transition-[border-color,box-shadow,background-color] hover:border-ink-3/60 focus:border-accent focus:outline-none focus:ring-[3px] focus:ring-accent/15
+      disabled:cursor-not-allowed disabled:bg-sunken disabled:text-ink-3 disabled:shadow-none;
+    min-height: 40px;
+  }
+  .field-input[aria-invalid='true'],
+  .input[aria-invalid='true'] {
+    @apply border-bad focus:ring-bad/15;
+  }
+  select.field-input,
+  select.input {
+    @apply appearance-none pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235c6862' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.6rem center;
+  }
+  select.input[multiple], select.field-input[multiple] { @apply pr-3; background-image: none; }
+  input[type='search'].field-input, input[type='search'].input {
+    @apply pl-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235c6862' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 0.7rem center;
+  }
+  textarea.input, textarea.field-input { @apply h-auto leading-relaxed; }
+  input[type='checkbox'], input[type='radio'] { accent-color: var(--color-accent); }
+  input[type='file'].input, input[type='file'].field-input { @apply py-1.5; }
+  .label { @apply mb-1.5 block text-[13.5px] font-medium text-ink; }
+
+  /* ---- Surfaces -------------------------------------------------------------------------- */
+  .card {
+    @apply rounded-lg border border-line bg-surface p-5 shadow-card;
+  }
+  .card.p-0 { @apply p-0; }
+  /* Collapsible sections ("Add client", "Record custody"…): a real disclosure with a chevron. */
+  details.card > summary {
+    @apply -m-5 flex list-none items-center justify-between gap-3 rounded-lg p-5 font-semibold text-ink select-none hover:bg-canvas/70;
+  }
+  details.card > summary::-webkit-details-marker { display: none; }
+  details.card > summary::after {
+    content: '';
+    @apply size-4 shrink-0 transition-transform duration-200;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235c6862' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  details.card[open] > summary { @apply mb-4 rounded-b-none border-b border-line; }
+  details.card[open] > summary::after { transform: rotate(180deg); }
+
+  /* ---- Text ------------------------------------------------------------------------------- */
+  .eyebrow {
+    @apply text-[11.5px] font-semibold tracking-[0.08em] text-ink-3 uppercase;
+  }
+  .link {
+    @apply font-medium text-accent-ink underline-offset-[3px] decoration-accent/40 hover:underline;
+  }
+  .section-title,
+  .h2 {
+    @apply mb-2 text-[15px] font-semibold tracking-[-0.01em] text-ink;
+  }
+  .h1 { @apply flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[24px] leading-tight font-semibold tracking-[-0.025em] text-ink sm:text-[28px]; }
+  .muted { @apply text-[14px] text-ink-3; }
+  /* Eyebrow above legacy page / record titles (same look as PageHeader). */
+  .record-eyebrow { @apply mb-2 inline-flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.12em] text-accent-ink uppercase; }
+  .record-eyebrow::before { content: ''; @apply h-[3px] w-4 rounded-full bg-accent; }
+  .page-title { @apply min-w-0; }
+
+  /* ---- Tables (Carbon-style: tinted header, quiet dividers, steady row height) --------- */
+  .data-table,
+  .tbl {
+    @apply w-full border-separate border-spacing-0 text-left text-[14px];
+  }
+  .data-table th,
+  .tbl th {
+    @apply border-b border-line bg-[#f7f9f8] px-4 py-2.5 text-[11.5px] font-semibold tracking-[0.06em] text-ink-3 uppercase;
+  }
+  .data-table td,
+  .tbl td {
+    @apply border-b border-line px-4 py-3 align-top;
+  }
+  .data-table tbody tr:last-child td,
+  .tbl tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .tbl tbody tr, .data-table tbody tr { @apply transition-colors; }
+  .tbl tbody tr:hover td, .data-table tbody tr:hover td { @apply bg-[#f8faf9]; }
+  .data-table tbody tr.clickable { @apply cursor-pointer; }
+  .tbl td .text-xs, .data-table td .text-xs { @apply mt-0.5; }
+  /* Record numbers never break mid-number; narrow screens scroll the table instead of squeezing it. */
+  .tbl td:first-child, .data-table td:first-child { @apply whitespace-nowrap; }
+  .table-region > .tbl, .overflow-x-auto > .tbl, .table-region > .data-table { min-width: 720px; }
+  .table-region > .tbl:has(th:nth-child(7)), .overflow-x-auto > .tbl:has(th:nth-child(7)), .table-region > .data-table:has(th:nth-child(7)) { min-width: 980px; }
+
+  /* ---- Key / value (summary list) ------------------------------------------------------- */
+  .kv {
+    @apply grid grid-cols-[minmax(0,10rem)_1fr] gap-x-5 gap-y-2.5 text-[14px];
+  }
+  .kv dt {
+    @apply text-ink-3;
+  }
+  .kv dd { @apply text-ink; }
+
+  /* ---- Filter chips: a segmented, scannable row ----------------------------------------- */
+  .chip {
+    @apply inline-flex min-h-8 items-center gap-1.5 rounded-full border border-line-strong bg-surface px-3 py-1 text-[13px] font-medium text-ink-2 transition-[background-color,border-color,color] hover:border-ink-3/50 hover:text-ink;
+  }
+  .chip[aria-pressed='true'] {
+    @apply border-brand-900 bg-brand-900 text-white hover:text-white;
+  }
+
+  /* ---- Buttons (same look as UiButton) --------------------------------------------------- */
+  .btn {
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-md border border-line-strong bg-surface px-4 text-[14px] font-medium whitespace-nowrap text-ink shadow-xs select-none
+      transition-[color,background-color,border-color,box-shadow,transform] duration-150 ease-out hover:border-ink-3/50 hover:bg-canvas active:scale-[0.98]
+      disabled:cursor-not-allowed disabled:text-ink-3 disabled:opacity-70 disabled:hover:bg-surface disabled:active:scale-100;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-white shadow-[0_1px_2px_rgb(0_60_0/0.25),inset_0_1px_0_rgb(255_255_255/0.12)] hover:border-accent-hover hover:bg-accent-hover
+      disabled:border-line-strong disabled:bg-line-strong disabled:text-ink-3 disabled:shadow-none disabled:hover:bg-line-strong;
+  }
+  .btn-danger {
+    @apply border-bad/30 bg-surface text-bad hover:border-bad/50 hover:bg-bad-soft;
+  }
+}
+
+html { scroll-padding-top: 5rem; }
+body { margin: 0; }
+.app-shell { --dock-space: calc(4.5rem + env(safe-area-inset-bottom)); }
+.workspace-main { padding-bottom: calc(var(--dock-space) + 1.5rem); }
+.mobile-dock { box-shadow: 0 -6px 24px rgb(16 27 21 / 0.06); }
+.toast-host { top: calc(4.5rem + env(safe-area-inset-top)); }
+.skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 100; padding: .75rem 1rem; background: white; color: var(--color-ink); border: 2px solid var(--color-accent); border-radius: 8px; }
+.skip-link:focus { top: 1rem; }
+.table-region { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+/* Table scrollers take their width from the layout, never from the table: a wide table scrolls inside
+ * its card instead of stretching a grid column or the page. */
+.table-region, .overflow-x-auto:has(> .tbl), .overflow-x-auto:has(> .data-table) { contain: inline-size; }
+/* …and are the containing block for visually-hidden (absolute) labels in cells, so those are clipped too. */
+.table-region, .overflow-x-auto { position: relative; }
+table th { white-space: nowrap; }
+main p, main dd { overflow-wrap: anywhere; }
+textarea { resize: vertical; }
+.dialog-footer { padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+.sticky-actions { position: sticky; bottom: var(--dock-space, 0px); z-index: 10; }
+
+/* Dark provider sidebar: quiet scrollbar */
+.sidebar-dark { scrollbar-color: rgb(255 255 255 / 0.18) transparent; scrollbar-width: thin; }
+
+@media (pointer: coarse) {
+  button, [role='tab'], summary { min-height: 44px; }
+}
+@media (max-width: 639px) {
+  .field-input, .input { font-size: 16px; min-height: 44px; }
+  .dialog-panel { padding-bottom: env(safe-area-inset-bottom); }
+}
+@media (min-width: 1024px) {
+  .app-shell { --dock-space: 0px; }
+  .toast-host { top: 1.25rem; }
+}
+
+/* ---- Print: records print without app chrome. ------------------------------------------ */
+@media print {
+  @page { margin: 12mm; }
+  body { background: white; font-size: 11pt; }
+  .no-print, .workspace-sidebar, .mobile-dock, .app-topbar, .desk-topbar, .toast-host { display: none !important; }
+  .workspace-main { padding: 0 !important; }
+  .card { box-shadow: none; border-color: #ccc; break-inside: avoid; }
+  .print-break { break-before: page; }
+}

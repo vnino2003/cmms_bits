@@ -1,0 +1,61 @@
+# Production-style stack for the SERVICE-PROVIDER system only (docs/10-PUBLIC-AND-STAFF-APPS.md).
+# Distinct project name, network, volumes and ports from the hospital CMMS.
+#   cp .env.example deploy/.env   (fill in real values)
+#   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+#
+# Two host names (public website, staff application) on one Caddy; one private backend; one database.
+# Only Caddy publishes ports. Data lives in named volumes that survive rebuilds:
+#   bsp_pgdata (PostgreSQL), bsp_uploads (uploaded files and issued PDFs), bsp_caddy_* (certificates).
+name: bsp-provider
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bsp_provider
+      POSTGRES_USER: bsp_provider
+      POSTGRES_PASSWORD: ${BSP_DB_PASSWORD:?set BSP_DB_PASSWORD}
+    volumes:
+      - bsp_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U bsp_provider -d bsp_provider']
+      interval: 10s
+      retries: 10
+
+  api:
+    build: { context: .., dockerfile: Dockerfile, target: api }
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DATABASE_URL: postgres://bsp_provider:${BSP_DB_PASSWORD}@db:5432/bsp_provider
+      BSP_PUBLIC_WEB_ORIGIN: https://${BSP_PUBLIC_DOMAIN:?set BSP_PUBLIC_DOMAIN}
+      BSP_STAFF_WEB_ORIGIN: https://${BSP_STAFF_DOMAIN:?set BSP_STAFF_DOMAIN}
+      # Optional (defaults: on the staff origin). Register the callback in the Google Cloud project.
+      BSP_EMAIL_OAUTH_REDIRECT_URI: ${BSP_EMAIL_OAUTH_REDIRECT_URI:-}
+      BSP_INTEGRATION_BASE_URL: ${BSP_INTEGRATION_BASE_URL:-}
+      BSP_PUBLIC_STAFF_LINK: ${BSP_PUBLIC_STAFF_LINK:-0}
+      BSP_SECRET_KEY: ${BSP_SECRET_KEY:-}
+    volumes:
+      - bsp_uploads:/data/uploads
+    # No ports: reachable only from Caddy on the compose network.
+
+  web:
+    build: { context: .., dockerfile: Dockerfile, target: web }
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      BSP_PUBLIC_DOMAIN: ${BSP_PUBLIC_DOMAIN:?set BSP_PUBLIC_DOMAIN}
+      BSP_STAFF_DOMAIN: ${BSP_STAFF_DOMAIN:?set BSP_STAFF_DOMAIN}
+    ports:
+      - '${BSP_HTTP_PORT:-80}:80'
+      - '${BSP_HTTPS_PORT:-443}:443'
+    volumes:
+      - bsp_caddy_data:/data
+      - bsp_caddy_config:/config
+
+volumes:
+  bsp_pgdata:
+  bsp_uploads:
+  bsp_caddy_data:
+  bsp_caddy_config:

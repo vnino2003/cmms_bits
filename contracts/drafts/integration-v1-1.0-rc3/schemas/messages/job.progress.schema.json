@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/messages/job.progress.schema.json",
+  "title": "job.progress (event, provider to hospital) data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "line_ref",
+    "line_status"
+  ],
+  "properties": {
+    "line_ref": {
+      "$ref": "../common.schema.json#/$defs/ref"
+    },
+    "job_number": {
+      "$ref": "../common.schema.json#/$defs/label"
+    },
+    "line_status": {
+      "$ref": "../common.schema.json#/$defs/line_status"
+    },
+    "summary": {
+      "$ref": "../common.schema.json#/$defs/optional_text"
+    },
+    "hold_reason": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 500
+    },
+    "authorization": {
+      "$ref": "../common.schema.json#/$defs/authorization"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "line_status": {
+            "const": "authorized"
+          }
+        },
+        "required": [
+          "line_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "authorization"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "line_status": {
+            "const": "on_hold"
+          }
+        },
+        "required": [
+          "line_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "hold_reason"
+        ]
+      }
+    }
+  ]
+}

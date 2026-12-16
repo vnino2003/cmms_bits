@@ -1,0 +1,16 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z000000000000000Q",
+  "event_type": "quotation.expired",
+  "sender_system_id": "demo-provider-01",
+  "recipient_system_id": "hospital-a-cmms-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 3,
+  "occurred_at": "2026-12-07T01:32:00Z",
+  "data": {
+    "quotation_id": "q-5502",
+    "revision": 0,
+    "valid_until": "2027-01-06"
+  }
+}

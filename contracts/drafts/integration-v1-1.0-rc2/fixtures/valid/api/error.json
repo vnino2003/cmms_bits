@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "quotation_mismatch",
+    "message": "quoted_total does not match revision 0 of QUO-2026-0031",
+    "retryable": false
+  }
+}

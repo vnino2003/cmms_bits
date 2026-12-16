@@ -1,0 +1,49 @@
+{
+  "name": "biomed-service-provider",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Biomedical service-provider platform: a public website (quotation requests, contact, training registration) and a separate internal staff application, sharing one backend and one database.",
+  "workspaces": [
+    "shared",
+    "packages/ui",
+    "apps/public-web",
+    "apps/staff-web",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,public,staff -c cyan,green,magenta \"npm:dev:api\" \"npm:dev:public\" \"npm:dev:staff\"",
+    "dev:api": "npm run dev -w backend",
+    "dev:public": "npm run dev -w apps/public-web",
+    "dev:staff": "npm run dev -w apps/staff-web",
+    "dev:demo": "concurrently -k -n api,public,staff -c cyan,green,magenta \"npm run dev:demo -w backend\" \"npm:dev:public\" \"npm:dev:staff\"",
+    "demo:run": "concurrently -k -n api,public,staff -c cyan,green,magenta \"npm run run:demo -w backend\" \"npm:dev:public\" \"npm:dev:staff\"",
+    "build:public": "npm run build -w apps/public-web",
+    "build:staff": "npm run build -w apps/staff-web",
+    "build:api": "npm run build -w backend",
+    "build": "npm run build:public && npm run build:staff && npm run build:api",
+    "start": "npm run start -w backend",
+    "typecheck": "npm run typecheck -w shared && npm run typecheck -w backend && npm run typecheck -w packages/ui && npm run typecheck -w apps/public-web && npm run typecheck -w apps/staff-web",
+    "test": "npm run test -w shared && npm run test -w backend",
+    "check:bundles": "node scripts/check-bundles.mjs",
+    "migrate": "npm run migrate -w backend",
+    "bootstrap-admin": "npm run bootstrap-admin -w backend --",
+    "demo": "npm run demo -w backend --",
+    "smoke": "npm run smoke -w backend",
+    "test:e2e": "playwright test",
+    "integration": "npm run integration -w backend --",
+    "sandbox:ui": "node scripts/sandbox-ui.mjs",
+    "demo:showcase": "npm run demo:showcase -w backend --",
+    "showcase:ui": "node scripts/showcase-ui.mjs",
+    "showcase:lan": "node scripts/showcase-ui.mjs --lan",
+    "film:ui": "node scripts/film-ui.mjs",
+    "demo:film": "npm run demo:film -w backend --"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "concurrently": "^10.0.6",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

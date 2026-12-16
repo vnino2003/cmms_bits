@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/messages/service_request.withdrawal_refused.schema.json",
+  "title": "service_request.withdrawal_refused (event, provider to hospital) data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "in_reply_to",
+    "reason_code",
+    "text"
+  ],
+  "properties": {
+    "in_reply_to": {
+      "$ref": "../common.schema.json#/$defs/ulid"
+    },
+    "reason_code": {
+      "enum": [
+        "custody_held",
+        "work_underway",
+        "other"
+      ]
+    },
+    "text": {
+      "$ref": "../common.schema.json#/$defs/text"
+    },
+    "expected_return_date": {
+      "$ref": "../common.schema.json#/$defs/date"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "reason_code": {
+            "const": "custody_held"
+          }
+        },
+        "required": [
+          "reason_code"
+        ]
+      },
+      "then": {
+        "required": [
+          "expected_return_date"
+        ]
+      }
+    }
+  ]
+}

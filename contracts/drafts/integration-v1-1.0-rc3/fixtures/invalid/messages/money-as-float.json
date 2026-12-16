@@ -1,0 +1,40 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z0000000000000006",
+  "idempotency_key": "idem-0006",
+  "event_type": "quotation.decision",
+  "sender_system_id": "hospital-a-cmms-01",
+  "recipient_system_id": "demo-provider-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 1,
+  "occurred_at": "2026-12-07T01:40:00Z",
+  "data": {
+    "quotation_id": "q-5501",
+    "revision": 0,
+    "quoted_total": {
+      "amount_minor": 7280.5,
+      "currency": "PHP"
+    },
+    "outcome": "accept",
+    "basis": "purchase_order",
+    "po_reference": "PO-2026-0313",
+    "evidence": [
+      {
+        "file_ref": "f-po-0001",
+        "file_name": "PO-2026-0313.pdf",
+        "mime": "application/pdf",
+        "size_bytes": 182044,
+        "sha256": "f4ef892a368aa59867ece9153b4145675ca1b74f7e68370152fd41095bb53e79",
+        "kind": "purchase_order"
+      }
+    ],
+    "actor": {
+      "name": "Dr. Ben Cruz (fictional)",
+      "designation": "Chief of Hospital",
+      "external_user_ref": "hu-0007",
+      "capacity": "approver_within_limit",
+      "authority_basis": "Approval limit PHP 50,000.00 incl. work-order running total"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/messages/visit.scheduled.schema.json",
+  "title": "visit.scheduled (event, provider to hospital) data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "visit_ref",
+    "visit_number",
+    "status",
+    "date",
+    "site_ref",
+    "line_refs"
+  ],
+  "properties": {
+    "visit_ref": {
+      "$ref": "../common.schema.json#/$defs/ref"
+    },
+    "visit_number": {
+      "$ref": "../common.schema.json#/$defs/label"
+    },
+    "status": {
+      "enum": [
+        "scheduled",
+        "moved",
+        "cancelled"
+      ]
+    },
+    "date": {
+      "$ref": "../common.schema.json#/$defs/date"
+    },
+    "previous_date": {
+      "$ref": "../common.schema.json#/$defs/date"
+    },
+    "site_ref": {
+      "$ref": "../common.schema.json#/$defs/ref"
+    },
+    "line_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.schema.json#/$defs/ref"
+      },
+      "minItems": 1,
+      "maxItems": 200
+    },
+    "note": {
+      "$ref": "../common.schema.json#/$defs/optional_text"
+    }
+  }
+}

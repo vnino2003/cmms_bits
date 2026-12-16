@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/messages/quotation.issued.schema.json",
+  "title": "quotation.issued (event, provider to hospital) data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "quotation_id",
+    "quotation_number",
+    "revision",
+    "valid_until",
+    "is_variation",
+    "lines",
+    "subtotal",
+    "discount",
+    "vat_rate_bp",
+    "vat",
+    "total",
+    "issued_by"
+  ],
+  "properties": {
+    "quotation_id": {
+      "$ref": "../common.schema.json#/$defs/ref"
+    },
+    "quotation_number": {
+      "$ref": "../common.schema.json#/$defs/label"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "valid_until": {
+      "$ref": "../common.schema.json#/$defs/date"
+    },
+    "is_variation": {
+      "type": "boolean"
+    },
+    "variation_of_line_ref": {
+      "$ref": "../common.schema.json#/$defs/ref"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "quote_line_ref",
+          "description",
+          "qty",
+          "unit_price",
+          "line_total"
+        ],
+        "properties": {
+          "quote_line_ref": {
+            "$ref": "../common.schema.json#/$defs/ref"
+          },
+          "line_ref": {
+            "$ref": "../common.schema.json#/$defs/ref"
+          },
+          "description": {
+            "$ref": "../common.schema.json#/$defs/text"
+          },
+          "qty": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "unit_price": {
+            "$ref": "../common.schema.json#/$defs/money"
+          },
+          "line_total": {
+            "$ref": "../common.schema.json#/$defs/money"
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 500
+    },
+    "subtotal": {
+      "$ref": "../common.schema.json#/$defs/money"
+    },
+    "discount": {
+      "$ref": "../common.schema.json#/$defs/money"
+    },
+    "vat_rate_bp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "vat": {
+      "$ref": "../common.schema.json#/$defs/money"
+    },
+    "total": {
+      "$ref": "../common.schema.json#/$defs/money"
+    },
+    "terms": {
+      "$ref": "../common.schema.json#/$defs/optional_text"
+    },
+    "scope_notes": {
+      "$ref": "../common.schema.json#/$defs/optional_text"
+    },
+    "exclusions": {
+      "$ref": "../common.schema.json#/$defs/optional_text"
+    },
+    "turnaround": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 500
+    },
+    "issued_by": {
+      "$ref": "../common.schema.json#/$defs/actor"
+    },
+    "document": {
+      "$ref": "../common.schema.json#/$defs/artifact_ref"
+    }
+  }
+}

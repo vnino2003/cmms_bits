@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/messages/quotation.superseded.schema.json",
+  "title": "quotation.superseded (event, provider to hospital) data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "quotation_id",
+    "revision",
+    "superseded_by_revision"
+  ],
+  "properties": {
+    "quotation_id": {
+      "$ref": "../common.schema.json#/$defs/ref"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "superseded_by_revision": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

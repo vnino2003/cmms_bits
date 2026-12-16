@@ -1,0 +1,45 @@
+# Dependencies and build output
+node_modules/
+dist/
+.vercel/
+*.tsbuildinfo
+
+# Local data: databases, uploads, issued PDFs, backups and credential files. NEVER commit these.
+backend/data/
+!backend/data/.gitkeep
+*.db
+*.db.gz
+*.sqlite
+*.dump
+*.sql.gz
+*credentials*.txt
+deploy/**/uploads/
+
+# Environment files: only the *.example templates are committed
+.env
+.env.*
+!.env.example
+!**/.env.example
+deploy/**/.env
+*.pem
+*.key
+
+# Logs and test output
+*.log
+logs/
+test-results/
+playwright-output/
+playwright-report/
+
+# Local tool settings
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+
+# Screenshots of local walkthroughs (about 200 MB of PNG); kept on disk, not in the repository
+docs/screenshots/
+
+# Promotional video project (separate from the CMMS; holds a local API key and ~800 MB of media)
+film/
+
+deploy/**/certs/

@@ -1,0 +1,16 @@
+{
+  "contract_version": "1.0",
+  "contract_release": "1.0-rc2",
+  "invitation": "inv_FICTIONAL_0000000000000000000000000000",
+  "pickup_secret_sha256": "38f05bd610793291d30e904aa9c21139dff0aff7d0e02e5f6c59a1224b7e4d7e",
+  "hospital": {
+    "system_id": "hospital-a-cmms-01",
+    "organization_name": "Hospital A (fictional)",
+    "installation_label": "Hospital A CMMS",
+    "admin_contact": {
+      "name": "Gil Uy (fictional)",
+      "designation": "IT Administrator",
+      "phone": "+63 2 0000 0001"
+    }
+  }
+}

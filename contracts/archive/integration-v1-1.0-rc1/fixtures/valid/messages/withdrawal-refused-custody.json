@@ -1,0 +1,17 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z000000000000000W",
+  "event_type": "service_request.withdrawal_refused",
+  "sender_system_id": "demo-provider-01",
+  "recipient_system_id": "hospital-a-cmms-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 3,
+  "occurred_at": "2026-12-07T01:37:00Z",
+  "data": {
+    "in_reply_to": "01JF7Q8M0Z000000000000000T",
+    "reason_code": "custody_held",
+    "text": "The suction machine is in our workshop; it will be returned first.",
+    "expected_return_date": "2026-12-12"
+  }
+}

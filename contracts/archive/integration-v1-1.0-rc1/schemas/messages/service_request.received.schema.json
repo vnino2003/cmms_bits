@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/messages/service_request.received.schema.json",
+  "title": "service_request.received (event, provider to hospital) data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provider_reference",
+    "lines"
+  ],
+  "properties": {
+    "provider_reference": {
+      "$ref": "../common.schema.json#/$defs/label"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "line_ref",
+          "provider_line_ref",
+          "equipment_match"
+        ],
+        "properties": {
+          "line_ref": {
+            "$ref": "../common.schema.json#/$defs/ref"
+          },
+          "provider_line_ref": {
+            "$ref": "../common.schema.json#/$defs/ref"
+          },
+          "equipment_match": {
+            "enum": [
+              "linked",
+              "pending_review"
+            ]
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 200
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z000000000000R031",
+  "idempotency_key": "idem-r3-0031",
+  "event_type": "receipt.submitted",
+  "sender_system_id": "hospital-a-cmms-01",
+  "recipient_system_id": "demo-provider-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 1,
+  "occurred_at": "2026-12-07T02:10:00Z",
+  "data": {
+    "receipts": [
+      {
+        "set_ref": "rs-0003",
+        "line_ref": "hl-2",
+        "artifacts": [
+          {
+            "artifact_id": "a-sr-0002",
+            "revision": 0
+          }
+        ],
+        "units_returned": false
+      }
+    ],
+    "outcome": "acknowledged",
+    "method": "electronic",
+    "received_date": "2026-12-28",
+    "actor": {
+      "name": "Carla Santos (fictional)",
+      "designation": "Biomedical Technician",
+      "external_user_ref": "hu-1050",
+      "capacity": "biomed_receiver",
+      "authority_basis": "Designated receiver of provider deliverables"
+    }
+  }
+}

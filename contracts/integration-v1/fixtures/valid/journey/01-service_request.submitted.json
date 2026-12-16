@@ -1,0 +1,64 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z0000000000000001",
+  "idempotency_key": "idem-0001",
+  "event_type": "service_request.submitted",
+  "sender_system_id": "hospital-a-cmms-01",
+  "recipient_system_id": "demo-provider-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 1,
+  "occurred_at": "2026-12-07T01:00:00Z",
+  "data": {
+    "hospital_reference": "HOSP-A-SR-2026-0001",
+    "site_ref": "site-main",
+    "contact": {
+      "name": "Ana Reyes (fictional)",
+      "designation": "Biomedical Engineer",
+      "phone": "+63 2 0000 0000",
+      "email": "biomed@hospital-a.test"
+    },
+    "requester": {
+      "name": "Ana Reyes (fictional)",
+      "designation": "Biomedical Engineer",
+      "external_user_ref": "hu-1042",
+      "capacity": "requester",
+      "authority_basis": "Referral owner for the work order"
+    },
+    "description": "Calibrate one infusion pump; suction machine has weak suction.",
+    "preferred_schedule": "Weekday mornings",
+    "lines": [
+      {
+        "line_ref": "hl-1",
+        "unit": {
+          "unit_ref": "u-88213",
+          "asset_no": "A-BME-101",
+          "name": "Infusion pump",
+          "manufacturer": "Acme Medical (fictional)",
+          "model": "IP-100",
+          "serial": "IPA-0001",
+          "category": "Infusion pump",
+          "department_name": "ICU"
+        },
+        "service": "calibration",
+        "fault_or_scope": "Annual flow-rate calibration"
+      },
+      {
+        "line_ref": "hl-2",
+        "unit": {
+          "unit_ref": "u-88214",
+          "asset_no": "A-BME-207",
+          "name": "Suction machine",
+          "manufacturer": "Demo Devices (fictional)",
+          "model": "SX-2",
+          "serial": "SXD-0042",
+          "category": "Suction",
+          "department_name": "Ward 3"
+        },
+        "service": "corrective",
+        "fault_or_scope": "Weak suction at maximum setting"
+      }
+    ],
+    "files": []
+  }
+}

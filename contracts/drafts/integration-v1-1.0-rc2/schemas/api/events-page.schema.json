@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/api/events-page.schema.json",
+  "title": "GET events response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "events",
+    "next_cursor",
+    "has_more"
+  ],
+  "properties": {
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "../envelope.schema.json"
+      },
+      "minItems": 0,
+      "maxItems": 200
+    },
+    "next_cursor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "has_more": {
+      "type": "boolean"
+    }
+  }
+}

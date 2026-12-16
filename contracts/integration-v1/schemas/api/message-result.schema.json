@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/api/message-result.schema.json",
+  "title": "POST messages 2xx response (clarification C4)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "message_id",
+    "result",
+    "duplicate"
+  ],
+  "properties": {
+    "message_id": {
+      "$ref": "../common.schema.json#/$defs/ulid"
+    },
+    "result": {
+      "enum": [
+        "business_applied",
+        "business_pending"
+      ]
+    },
+    "duplicate": {
+      "type": "boolean"
+    },
+    "references": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "../common.schema.json#/$defs/ref"
+      }
+    }
+  }
+}

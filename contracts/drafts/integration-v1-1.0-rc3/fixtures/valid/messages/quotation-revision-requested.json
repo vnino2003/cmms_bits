@@ -1,0 +1,30 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z000000000000000N",
+  "idempotency_key": "idem-0021",
+  "event_type": "quotation.decision",
+  "sender_system_id": "hospital-a-cmms-01",
+  "recipient_system_id": "demo-provider-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 1,
+  "occurred_at": "2026-12-07T01:30:00Z",
+  "data": {
+    "quotation_id": "q-5501",
+    "revision": 0,
+    "quoted_total": {
+      "amount_minor": 728000,
+      "currency": "PHP"
+    },
+    "outcome": "revision_requested",
+    "reason": "Please quote the seal kit separately.",
+    "basis": "approval_limit",
+    "actor": {
+      "name": "Dr. Ben Cruz (fictional)",
+      "designation": "Chief of Hospital",
+      "external_user_ref": "hu-0007",
+      "capacity": "approver_within_limit",
+      "authority_basis": "Approval limit PHP 50,000.00 incl. work-order running total"
+    }
+  }
+}

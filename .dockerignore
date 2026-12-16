@@ -1,0 +1,16 @@
+node_modules
+**/node_modules
+**/dist
+.git
+.vercel
+backend/data
+deploy/**/.env
+deploy/**/uploads
+.env
+.env.*
+*.log
+test-results
+playwright-output
+playwright-report
+docs/screenshots
+film

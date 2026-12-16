@@ -1,0 +1,46 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z000000000000000H",
+  "event_type": "artifact.released",
+  "sender_system_id": "demo-provider-01",
+  "recipient_system_id": "hospital-a-cmms-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 1,
+  "occurred_at": "2026-12-07T02:01:00Z",
+  "data": {
+    "artifact_id": "a-sr-0002",
+    "document_number": "SRV-2026-0002",
+    "kind": "service_report",
+    "revision": 0,
+    "template_revision": "SRV-T1",
+    "line_ref": "hl-2",
+    "outcome": "pass",
+    "issuer": {
+      "name": "Eva Tan (fictional)",
+      "designation": "Authorized Signatory",
+      "external_user_ref": "pu-0011",
+      "capacity": "issuer",
+      "authority_basis": "Signatory scope: infusion pump calibration"
+    },
+    "reviewer": {
+      "name": "Fe Go (fictional)",
+      "designation": "Technical Reviewer",
+      "external_user_ref": "pu-0012",
+      "capacity": "reviewer",
+      "authority_basis": "Technical review competency"
+    },
+    "issued_at": "2026-12-15T03:00:00Z",
+    "file": {
+      "mime": "application/pdf",
+      "size_bytes": 120331,
+      "sha256": "be3bcd14e51c011d796bdd8a4045e6e04e4ab8e9cafe6912fb9b8c15f55e330f"
+    },
+    "receipt_set": {
+      "set_ref": "rs-0003",
+      "set_kind": "documents",
+      "line_ref": "hl-2",
+      "artifact_count": 1
+    }
+  }
+}

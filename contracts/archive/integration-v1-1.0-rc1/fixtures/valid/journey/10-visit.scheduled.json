@@ -1,0 +1,24 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z000000000000000A",
+  "event_type": "visit.scheduled",
+  "sender_system_id": "demo-provider-01",
+  "recipient_system_id": "hospital-a-cmms-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 2,
+  "occurred_at": "2026-12-07T01:50:00Z",
+  "data": {
+    "visit_ref": "v-301",
+    "visit_number": "VIS-2026-0012",
+    "status": "moved",
+    "date": "2026-12-10",
+    "previous_date": "2026-12-09",
+    "site_ref": "site-main",
+    "line_refs": [
+      "hl-1",
+      "hl-2"
+    ],
+    "note": "Moved at the hospital’s request"
+  }
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#008000"/>
+  <g transform="translate(4 4) scale(.875)">
+    <defs>
+      <mask id="dial" x="0" y="0" width="64" height="64" maskUnits="userSpaceOnUse">
+        <path fill="#fff" d="M0 0h64v64H0z"/>
+        <circle cx="27" cy="36" r="19" stroke="#000" stroke-width="5"/>
+        <path stroke="#000" stroke-width="3" d="M28 3v58"/>
+      </mask>
+    </defs>
+    <path mask="url(#dial)" fill="#fff" d="M9 4h27c12 0 20 7 20 17 0 5-2 9-6 12 7 3 11 7 11 12 0 10-9 15-23 15H9z"/>
+    <path stroke="#fff" stroke-width="5" d="M27 20a16 16 0 1 0 0 32m4-31.5a16 16 0 0 1 10 24"/>
+    <path fill="#fff" d="m36 44 9-2-1 9z"/>
+    <path stroke="#fff" stroke-linecap="round" stroke-width="3" d="M16 36h2"/>
+    <circle cx="27" cy="36" r="3.5" fill="#fff"/>
+  </g>
+</svg>

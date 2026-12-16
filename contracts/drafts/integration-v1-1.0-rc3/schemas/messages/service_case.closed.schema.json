@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/messages/service_case.closed.schema.json",
+  "title": "service_case.closed (event, provider to hospital) data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provider_reference",
+    "closed_at",
+    "lines",
+    "receipt_sets"
+  ],
+  "properties": {
+    "provider_reference": {
+      "$ref": "../common.schema.json#/$defs/label"
+    },
+    "closed_at": {
+      "$ref": "../common.schema.json#/$defs/datetime"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "line_ref",
+          "final_status"
+        ],
+        "properties": {
+          "line_ref": {
+            "$ref": "../common.schema.json#/$defs/ref"
+          },
+          "final_status": {
+            "enum": [
+              "completed",
+              "closed_with_exception",
+              "cancelled"
+            ]
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 200
+    },
+    "note": {
+      "$ref": "../common.schema.json#/$defs/optional_text"
+    },
+    "receipt_sets": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 400,
+      "description": "Every receipt set ever announced on this case, with its provider status at closure (§5.4).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "set_ref",
+          "status"
+        ],
+        "properties": {
+          "set_ref": {
+            "$ref": "../common.schema.json#/$defs/ref"
+          },
+          "status": {
+            "enum": [
+              "acknowledged",
+              "concern",
+              "superseded",
+              "withdrawn",
+              "closed_without_receipt"
+            ]
+          },
+          "reason": {
+            "$ref": "../common.schema.json#/$defs/optional_text"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "closed_without_receipt",
+                    "withdrawn"
+                  ]
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "reason"
+              ],
+              "properties": {
+                "reason": {
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

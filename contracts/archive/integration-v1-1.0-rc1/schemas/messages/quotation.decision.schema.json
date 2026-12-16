@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/messages/quotation.decision.schema.json",
+  "title": "quotation.decision (command, hospital to provider) data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "quotation_id",
+    "revision",
+    "quoted_total",
+    "outcome",
+    "basis",
+    "actor"
+  ],
+  "properties": {
+    "quotation_id": {
+      "$ref": "../common.schema.json#/$defs/ref"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "quoted_total": {
+      "$ref": "../common.schema.json#/$defs/money"
+    },
+    "outcome": {
+      "enum": [
+        "accept",
+        "decline",
+        "revision_requested"
+      ]
+    },
+    "reason": {
+      "$ref": "../common.schema.json#/$defs/optional_text"
+    },
+    "basis": {
+      "enum": [
+        "approval_limit",
+        "purchase_order",
+        "signed_quotation",
+        "contract_covered"
+      ]
+    },
+    "po_reference": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 100
+    },
+    "evidence": {
+      "$ref": "../common.schema.json#/$defs/files"
+    },
+    "actor": {
+      "$ref": "../common.schema.json#/$defs/actor"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "enum": [
+              "decline",
+              "revision_requested"
+            ]
+          }
+        },
+        "required": [
+          "outcome"
+        ]
+      },
+      "then": {
+        "required": [
+          "reason"
+        ],
+        "properties": {
+          "reason": {
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "basis": {
+            "enum": [
+              "purchase_order",
+              "signed_quotation"
+            ]
+          }
+        },
+        "required": [
+          "basis"
+        ]
+      },
+      "then": {
+        "required": [
+          "evidence"
+        ],
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

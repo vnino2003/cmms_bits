@@ -1,0 +1,24 @@
+{
+  "name": "@bsp/ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Shared by apps/public-web and apps/staff-web: API client, formatting, design tokens and CSS, UI kit, brand assets, Vite surface config. Source only (bundled by each app).",
+  "scripts": {
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "pinia": "3.0.4",
+    "vue": "^3.5.44",
+    "vue-router": "4.6.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-vue": "^6.0.10",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.3.5",
+    "vue-tsc": "^3.3.13"
+  }
+}

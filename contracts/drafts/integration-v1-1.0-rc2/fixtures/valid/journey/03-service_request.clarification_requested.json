@@ -1,0 +1,21 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z0000000000000003",
+  "event_type": "service_request.clarification_requested",
+  "sender_system_id": "demo-provider-01",
+  "recipient_system_id": "hospital-a-cmms-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 2,
+  "occurred_at": "2026-12-07T01:05:00Z",
+  "data": {
+    "question": "Is the suction machine still in use, or can it be pulled out to the workshop?",
+    "asked_by": {
+      "name": "Dan Lim (fictional)",
+      "designation": "Service Coordinator",
+      "external_user_ref": "pu-0003",
+      "capacity": "coordinator",
+      "authority_basis": "Provider coordinator"
+    }
+  }
+}

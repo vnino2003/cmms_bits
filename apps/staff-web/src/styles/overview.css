@@ -1,0 +1,53 @@
+/* Overview dashboard: KPI tiles, pipeline, my queue (docs/29 §10). Colours are the existing tokens. */
+@layer components {
+  .kpis { @apply grid grid-cols-2 gap-3; }
+  @media (min-width: 640px) { .kpis { grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); } }
+  .kpi {
+    @apply flex h-full flex-col rounded-xl border border-line bg-surface px-4 py-3.5 shadow-card transition-[border-color,box-shadow] hover:border-line-strong hover:shadow-[0_2px_6px_rgb(16_23_19/0.06)];
+  }
+  .kpi:focus-visible { @apply outline-2 outline-offset-2 outline-accent; }
+  .kpi-label { @apply text-[12.5px] leading-snug text-ink-3; }
+  .kpi-value { @apply mt-1.5 text-[28px] leading-none font-semibold tracking-[-0.02em] text-ink tabular-nums; }
+  .kpi-hint { @apply mt-2 truncate text-[12px] text-ink-3; }
+  .kpi--warn .kpi-value { @apply text-warn; }
+  .kpi--bad { @apply border-bad/30; }
+  .kpi--bad .kpi-value { @apply text-bad; }
+
+  /* Pipeline: one proportional bar and the steps under it, coloured by phase. */
+  .pipe-bar { @apply flex h-2.5 gap-0.5 overflow-hidden rounded-full bg-sunken; }
+  .pipe-seg { @apply min-w-1 basis-0; }
+  [data-phase='1'] { --ph: color-mix(in srgb, var(--color-accent) 35%, white); }
+  [data-phase='2'] { --ph: color-mix(in srgb, var(--color-accent) 70%, white); }
+  [data-phase='3'] { --ph: var(--color-accent); }
+  [data-phase='4'] { --ph: color-mix(in srgb, var(--color-ink) 45%, white); }
+  .pipe-seg, .pipe-key { background: var(--ph); }
+  .pipe-key { @apply inline-block size-2 shrink-0 rounded-full; }
+  .pipe-steps { @apply grid grid-flow-col auto-cols-[minmax(6.5rem,1fr)] overflow-x-auto px-2 pt-3 pb-2; scrollbar-width: thin; }
+  .pipe-step { @apply flex h-full flex-col rounded-lg px-2.5 py-2.5 transition-colors hover:bg-canvas; }
+  .pipe-step:focus-visible { @apply outline-2 outline-offset-[-2px] outline-accent; }
+  .pipe-step-label { @apply flex min-h-8 items-start gap-1.5 text-[12.5px] leading-tight text-ink-2; }
+  .pipe-step-label .pipe-key { @apply mt-1; }
+  .pipe-step-value { @apply mt-1.5 text-[22px] leading-none font-semibold text-ink tabular-nums; }
+  .pipe-step-owner { @apply mt-1.5 text-[11.5px] leading-tight text-ink-3; }
+  .pipe-step.is-zero .pipe-step-value { @apply text-ink-3/60; }
+  .pipe-steps > li + li { @apply relative; }
+  .pipe-steps > li + li::before {
+    content: ''; @apply absolute top-4 -left-1 size-2 rotate-45 border-t border-r border-line-strong;
+  }
+
+  /* My queue: a dense table on wide screens, two-line rows on phones. */
+  .mq-head { @apply hidden border-b border-line bg-canvas/60 px-5 py-2 text-[12px] font-medium text-ink-3 md:grid; }
+  .mq-head, .mq-row { grid-template-columns: 9.5rem minmax(0, 1.2fr) minmax(0, 1fr) 3rem; @apply gap-4; }
+  .mq-row { @apply grid grid-cols-[minmax(0,1fr)_auto] items-start px-5 py-3 text-[13.5px] transition-colors hover:bg-canvas md:grid; }
+  @media (min-width: 768px) { .mq-row { grid-template-columns: 9.5rem minmax(0, 1.2fr) minmax(0, 1fr) 3rem; } }
+  .mq-num { @apply flex items-center gap-2 text-[13px] font-medium whitespace-nowrap text-ink; }
+  .mq-dot { @apply inline-block size-2 shrink-0 rounded-full bg-line-strong; }
+  .mq-dot[data-tone='bad'] { @apply bg-bad; }
+  .mq-dot[data-tone='warn'] { @apply bg-warn; }
+  .mq-dot[data-tone='info'] { @apply bg-accent; }
+  .mq-age { @apply text-right text-[12.5px] text-ink-3; }
+  @media (max-width: 767.98px) {
+    .mq-row { grid-template-areas: 'num age' 'what what' 'todo todo'; row-gap: 0.25rem; }
+    .mq-num { grid-area: num; } .mq-age { grid-area: age; } .mq-what { grid-area: what; } .mq-todo { grid-area: todo; }
+  }
+}

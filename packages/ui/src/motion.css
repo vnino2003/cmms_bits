@@ -1,0 +1,129 @@
+/*
+ * Motion foundation (docs/29 §4). Shared by the public site and the staff app.
+ *
+ * Durations grow with the size of what moves; easing follows IBM Carbon's productive curves:
+ * standard for things that stay, enter for things that appear, exit for things that leave.
+ * Every class here becomes an instant change under prefers-reduced-motion, and nothing is hidden
+ * until an animation runs (content is visible in the first frame without animation support).
+ */
+:root {
+  --dur-1: 90ms;   /* hover, press, toggles */
+  --dur-2: 150ms;  /* fades, small reveals, tab indicator */
+  --dur-3: 220ms;  /* disclosure, popovers, toasts */
+  --dur-4: 300ms;  /* drawers, sheets, dialogs */
+  --ease-standard: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --ease-enter: cubic-bezier(0, 0, 0.38, 0.9);
+  --ease-exit: cubic-bezier(0.2, 0, 1, 0.9);
+  /* Kept for existing users of the former token. */
+  --ease-out: var(--ease-enter);
+}
+
+@layer base {
+  a, button, summary, [role='tab'], .field-input, .input {
+    transition-property: color, background-color, border-color, box-shadow, opacity;
+    transition-duration: var(--dur-2);
+    transition-timing-function: var(--ease-standard);
+  }
+}
+
+/* ---- Page and content entrance ------------------------------------------------------------ */
+@keyframes m-page { from { opacity: 0; transform: translateY(4px); } }
+.page-enter { animation: m-page var(--dur-2) var(--ease-enter) backwards; }
+@keyframes m-fade-up { from { opacity: 0; transform: translateY(4px); } }
+.enter-fade { animation: m-fade-up var(--dur-3) var(--ease-enter) backwards; }
+@keyframes m-rise { from { opacity: 0; transform: translateY(8px); } }
+.rise { animation: m-rise var(--dur-4) var(--ease-enter) backwards; }
+/* A short, capped stagger for first paint of a small set (never more than ~150 ms in total). */
+.stagger > * { animation: m-rise var(--dur-3) var(--ease-enter) backwards; }
+.stagger > :nth-child(2) { animation-delay: 30ms; }
+.stagger > :nth-child(3) { animation-delay: 60ms; }
+.stagger > :nth-child(4) { animation-delay: 90ms; }
+.stagger > :nth-child(n + 5) { animation-delay: 120ms; }
+@keyframes m-pop { 0% { opacity: 0; transform: scale(0.6); } 70% { opacity: 1; transform: scale(1.08); } }
+.pop { animation: m-pop var(--dur-4) var(--ease-enter) backwards; }
+
+/* ---- Loading -------------------------------------------------------------------------------- */
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.skeleton {
+  background: linear-gradient(90deg, var(--color-sunken) 25%, color-mix(in srgb, var(--color-sunken) 40%, white) 50%, var(--color-sunken) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+/* ---- Vue <Transition> names ---------------------------------------------------------------- */
+.fade-enter-active { transition: opacity var(--dur-2) var(--ease-enter); }
+.fade-leave-active { transition: opacity var(--dur-1) var(--ease-exit); }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+
+/* Dialog: backdrop fades, panel rises (a bottom sheet on phones, a small scale-in on wider screens). */
+.dialog-enter-active { transition: opacity var(--dur-2) var(--ease-enter); }
+.dialog-leave-active { transition: opacity var(--dur-2) var(--ease-exit); }
+.dialog-enter-active .dialog-panel { transition: transform var(--dur-4) var(--ease-enter), opacity var(--dur-2) var(--ease-enter); }
+.dialog-leave-active .dialog-panel { transition: transform var(--dur-3) var(--ease-exit), opacity var(--dur-2) var(--ease-exit); }
+.dialog-enter-from, .dialog-leave-to { opacity: 0; }
+.dialog-enter-from .dialog-panel, .dialog-leave-to .dialog-panel { opacity: 0; transform: translateY(28px); }
+@media (min-width: 640px) {
+  .dialog-enter-from .dialog-panel, .dialog-leave-to .dialog-panel { transform: translateY(6px) scale(0.985); }
+}
+
+/* Sheet / drawer: the panel slides from its edge (data-side on the panel: left, right or bottom). */
+.sheet-enter-active { transition: opacity var(--dur-3) var(--ease-enter); }
+.sheet-leave-active { transition: opacity var(--dur-3) var(--ease-exit); }
+.sheet-enter-from, .sheet-leave-to { opacity: 0; }
+.sheet-enter-active .sheet-panel { transition: transform var(--dur-4) var(--ease-enter); }
+.sheet-leave-active .sheet-panel { transition: transform var(--dur-3) var(--ease-exit); }
+.sheet-enter-from .sheet-panel[data-side='left'], .sheet-leave-to .sheet-panel[data-side='left'] { transform: translateX(-100%); }
+.sheet-enter-from .sheet-panel[data-side='right'], .sheet-leave-to .sheet-panel[data-side='right'] { transform: translateX(100%); }
+.sheet-enter-from .sheet-panel[data-side='bottom'], .sheet-leave-to .sheet-panel[data-side='bottom'] { transform: translateY(100%); }
+
+/* Menus and popovers drop a few pixels. */
+.drop-enter-active { transition: opacity var(--dur-2) var(--ease-enter), transform var(--dur-3) var(--ease-enter); }
+.drop-leave-active { transition: opacity var(--dur-1) var(--ease-exit), transform var(--dur-2) var(--ease-exit); }
+.drop-enter-from, .drop-leave-to { opacity: 0; transform: translateY(-4px); }
+
+/* Toasts come from the top and the list reflows smoothly. */
+.toast-enter-active { transition: opacity var(--dur-2) var(--ease-enter), transform var(--dur-3) var(--ease-enter); }
+.toast-leave-active { transition: opacity var(--dur-2) var(--ease-exit), transform var(--dur-2) var(--ease-exit); }
+.toast-move { transition: transform var(--dur-3) var(--ease-standard); }
+.toast-enter-from { opacity: 0; transform: translateY(-10px); }
+.toast-leave-to { opacity: 0; transform: translateY(-6px); }
+
+/* Content swapped in place (tab panels, step screens): a quick cross-fade. */
+.swap-enter-active { transition: opacity var(--dur-2) var(--ease-enter), transform var(--dur-2) var(--ease-enter); }
+.swap-leave-active { transition: opacity var(--dur-1) var(--ease-exit); }
+.swap-enter-from { opacity: 0; transform: translateY(3px); }
+.swap-leave-to { opacity: 0; }
+
+/* Collapse (v-if inside <Transition name="collapse">): height via a grid track, opacity alongside. */
+.collapse-enter-active, .collapse-leave-active { transition: grid-template-rows var(--dur-3) var(--ease-standard), opacity var(--dur-2) var(--ease-standard); display: grid; }
+.collapse-enter-from, .collapse-leave-to { grid-template-rows: 0fr; opacity: 0; }
+.collapse-enter-to, .collapse-leave-from { grid-template-rows: 1fr; }
+.collapse-enter-active > *, .collapse-leave-active > * { overflow: hidden; min-height: 0; }
+
+/* Native <details>: animate the opening where the browser supports ::details-content. */
+@supports selector(::details-content) {
+  :root { interpolate-size: allow-keywords; }
+  details.disclose::details-content, :where(main) details::details-content {
+    block-size: 0; overflow: clip;
+    transition: block-size var(--dur-3) var(--ease-standard), content-visibility var(--dur-3) allow-discrete;
+  }
+  details.disclose[open]::details-content, :where(main) details[open]::details-content { block-size: auto; }
+}
+
+/* Interactive rows/cards that navigate: border + tint, no movement. */
+.lift { transition: background-color var(--dur-2) var(--ease-standard), border-color var(--dur-2) var(--ease-standard), box-shadow var(--dur-2) var(--ease-standard); }
+.lift:hover { border-color: var(--color-line-strong); }
+
+/* A brief highlight for something that just changed (a saved row, a moved item). */
+@keyframes m-flash { from { background-color: var(--color-accent-soft); } }
+.just-changed { animation: m-flash 1.2s var(--ease-standard); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

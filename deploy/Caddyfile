@@ -1,0 +1,69 @@
+# Service-provider platform (NOT the hospital CMMS): two web hosts, one private backend (docs/10).
+#
+#   {$BSP_PUBLIC_DOMAIN}  public website  /srv/public-web   API: /api/v1/health and /api/v1/public/* only
+#   {$BSP_STAFF_DOMAIN}   staff app       /srv/staff-web    API: /api/v1/* and /api/integrations/v1/*
+#
+# Every other /api path answers JSON 404 (never a web page). Each SPA falls back to its own
+# index.html. The backend (api:8788) and PostgreSQL are reachable only on the compose network.
+# The backend applies the same per-host API rule again (backend/src/http/surfaces.ts); neither is
+# authorization: staff routes still require a session and permissions on every request.
+
+(common) {
+	encode zstd gzip
+	request_body {
+		max_size 30MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "same-origin"
+		Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+		-Server
+	}
+}
+
+(api_not_found) {
+	handle /api/* {
+		header Content-Type "application/json"
+		header Cache-Control "no-store"
+		respond `{"error":{"code":"not_found","message":"Not found"}}` 404
+	}
+}
+
+# Single-page app from {args[0]}: hashed assets cached for a year, everything else (index.html) never
+# cached, so Back after sign-out cannot restore a page from the browser cache.
+(spa) {
+	handle {
+		root * {args[0]}
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		@pages not path /assets/*
+		header @pages Cache-Control "no-store"
+		header @pages Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; media-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+{$BSP_PUBLIC_DOMAIN} {
+	import common
+	@public_api path /api/v1/health /api/v1/public /api/v1/public/*
+	handle @public_api {
+		reverse_proxy api:8788
+	}
+	import api_not_found
+	# Former staff addresses (/app, /jobs/…) render the public app's "staff application moved" page.
+	import spa /srv/public-web
+}
+
+{$BSP_STAFF_DOMAIN} {
+	import common
+	header X-Robots-Tag "noindex, nofollow"
+	@staff_api path /api/v1 /api/v1/* /api/integrations/v1 /api/integrations/v1/*
+	handle @staff_api {
+		reverse_proxy api:8788
+	}
+	import api_not_found
+	import spa /srv/staff-web
+}

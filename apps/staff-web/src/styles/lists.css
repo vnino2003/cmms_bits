@@ -1,0 +1,77 @@
+/* List toolbar (components/list/ListToolbar.vue, docs/17 §2.1). Same 32px control height as the table's density. */
+@layer components {
+  .lt { @apply mb-4 space-y-3; }
+  /* Views: one slim underline strip, text with a small muted count, on the same baseline as "More".
+     No boxes and no pills; it scrolls sideways on phones. */
+  .lt-views { @apply flex items-end border-b border-line; }
+  .lt-strip { @apply -mb-px flex min-w-0 flex-1 gap-5 overflow-x-auto; scrollbar-width: none; }
+  .lt-strip::-webkit-scrollbar { display: none; }
+  .lt-tab {
+    @apply -mb-px inline-flex h-10 shrink-0 items-center gap-1.5 border-b-2 border-transparent px-0.5 text-[13.5px] whitespace-nowrap text-ink-3 transition-colors hover:text-ink;
+  }
+  .lt-tab[aria-pressed='true'] { @apply border-accent font-medium text-ink; }
+  .lt-tab:focus-visible { @apply rounded-sm outline-2 outline-offset-[-2px] outline-accent; }
+  .lt-tab .lt-count-pill { @apply bg-transparent px-0 text-[12.5px] font-normal text-ink-3; }
+  .lt-tab[aria-pressed='true'] .lt-count-pill { @apply bg-transparent text-ink-2; }
+  .lt-count-pill { @apply rounded-full bg-sunken px-1.5 text-[11.5px] leading-[18px] font-medium text-ink-2 tabular-nums; }
+  .lt-more { @apply relative shrink-0 pl-4; }
+  .lt-menu { @apply absolute right-0 z-30 mt-1 min-w-56 rounded-xl border border-line bg-surface p-1 shadow-pop; }
+  .lt-menu-item { @apply flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-1.5 text-left text-[13.5px] text-ink-2 hover:bg-sunken; }
+  .lt-menu-item[aria-checked='true'] { @apply bg-accent-soft font-medium text-accent-ink; }
+  .lt-menu-item .lt-count-pill { @apply bg-transparent px-0 font-normal text-ink-3; }
+
+  /* One tidy row: search, filters, sort, then the result count at the right. All controls 36px. */
+  .lt-bar { @apply flex flex-wrap items-center gap-2; }
+  .lt-search {
+    @apply h-9 w-full min-w-0 rounded-lg border border-line-strong bg-surface pr-2.5 pl-8 text-[13.5px] shadow-card text-ink placeholder:text-ink-3/80 focus:border-accent focus:ring-[3px] focus:ring-accent/15 focus:outline-none sm:w-[22rem];
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%235c6862' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 0.6rem center;
+  }
+  .lt-filters { @apply flex flex-wrap items-center gap-2; }
+  .lt-sheet-head { @apply hidden; }
+  /* Compact filter dropdown, used inside the "filters" slot. */
+  .lt-select {
+    @apply h-9 w-auto max-w-48 min-w-0 appearance-none truncate rounded-lg shadow-card border border-line-strong bg-surface pr-7 pl-2.5 text-[13.5px] text-ink hover:border-ink-3/60 focus:border-accent focus:ring-[3px] focus:ring-accent/15 focus:outline-none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235c6862' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.45rem center;
+  }
+  .lt-select.is-set { @apply border-accent/50 bg-accent-soft/40; }
+  .lt-filters-btn { @apply hidden; }
+  .lt-total { @apply ml-auto text-[13px] whitespace-nowrap text-ink-3 tabular-nums; }
+  .lt-chips { @apply flex flex-wrap items-center gap-1.5; }
+  .lt-chip { @apply inline-flex h-7 items-center gap-1.5 rounded-full border border-line bg-surface pr-2 pl-2.5 text-[12.5px] text-ink-2 hover:border-line-strong hover:bg-sunken; }
+  .lt-clear { @apply px-1.5 text-[12.5px] font-medium text-accent-ink hover:underline; }
+  .lt-backdrop { @apply hidden; }
+
+  /* Popover mode (many filters): one Filters button, a panel under the bar. */
+  .lt--popover .lt-bar { @apply relative; }
+  .lt--popover .lt-filters-btn { @apply inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-3 text-[13.5px] text-ink-2 shadow-card hover:bg-sunken; }
+  .lt--popover .lt-filters { @apply hidden; }
+  .lt--popover .lt-filters.open {
+    @apply absolute top-[calc(100%+6px)] left-0 z-50 grid w-[min(36rem,100%)] grid-cols-2 gap-3 rounded-lg border border-line bg-surface p-4 shadow-lg;
+  }
+  .lt--popover .lt-filters.open .lt-sheet-head { @apply col-span-2 flex items-center justify-between text-[14px]; }
+  .lt--popover .lt-backdrop { @apply fixed inset-0 z-40 block bg-transparent; }
+  .lt--popover .lt-select { @apply w-full max-w-none; }
+  /* A labelled filter (popover / sheet). */
+  .lt-field { @apply flex min-w-0 flex-col gap-1 text-[12px] font-medium text-ink-3; }
+
+  /* Phones: search + Filters button; filters open as a bottom sheet. */
+  @media (max-width: 639.98px) {
+    .lt .lt-bar { @apply flex-nowrap; }
+    .lt .lt-strip { @apply gap-4; mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 1.5rem; scroll-padding-inline: 0 2rem; }
+    .lt .lt-more { @apply pl-2; }
+    .lt .lt-search { @apply flex-1; }
+    .lt .lt-filters-btn { @apply inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-2.5 text-[13.5px] text-ink-2; }
+    .lt .lt-total { @apply hidden; }
+    .lt .lt-filters { @apply hidden; }
+    .lt .lt-filters.open, .lt--popover .lt-filters.open {
+      @apply fixed inset-x-0 top-auto bottom-0 left-0 z-50 flex max-h-[80vh] w-full flex-col items-stretch gap-3 overflow-y-auto rounded-none rounded-t-xl border-x-0 border-t border-b-0 border-line bg-surface p-4 pb-6 shadow-2xl;
+    }
+    .lt .lt-filters.open .lt-sheet-head { @apply flex items-center justify-between text-[15px]; }
+    .lt .lt-filters.open .lt-select { @apply h-10 w-full max-w-none text-[14.5px]; }
+    .lt .lt-backdrop, .lt--popover .lt-backdrop { @apply fixed inset-0 z-40 block bg-ink/30; }
+  }
+}

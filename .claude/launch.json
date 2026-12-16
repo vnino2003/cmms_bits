@@ -1,0 +1,71 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "provider-demo-staff",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "demo:run"
+      ],
+      "port": 5175,
+      "url": "http://staff.localhost:5175"
+    },
+    {
+      "name": "provider-demo-public",
+      "url": "http://public.localhost:5174"
+    },
+    {
+      "name": "provider-integration-sandbox",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "sandbox:ui"
+      ],
+      "port": 5176,
+      "url": "http://staff.localhost:5176"
+    },
+    {
+      "name": "provider-built-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/preview-built.mjs"
+      ],
+      "port": 5187,
+      "url": "http://staff.localhost:5187"
+    },
+    {
+      "name": "provider-showcase",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "showcase:ui"
+      ],
+      "port": 5190,
+      "url": "http://staff.localhost:5190"
+    },
+    {
+      "name": "provider-showcase-lan",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "showcase:lan"
+      ],
+      "port": 5190,
+      "url": "https://192.168.86.210:5190"
+    },
+    {
+      "name": "provider-film",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/film-ui.mjs"
+      ],
+      "port": 5192,
+      "url": "http://staff.localhost:5192"
+    },
+    {
+      "name": "provider-film-public",
+      "url": "http://public.localhost:5193"
+    }
+  ]
+}

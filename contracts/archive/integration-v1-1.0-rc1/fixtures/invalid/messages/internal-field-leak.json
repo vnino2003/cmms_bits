@@ -1,0 +1,81 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z0000000000000005",
+  "event_type": "quotation.issued",
+  "sender_system_id": "demo-provider-01",
+  "recipient_system_id": "hospital-a-cmms-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 1,
+  "occurred_at": "2026-12-07T01:20:00Z",
+  "data": {
+    "quotation_id": "q-5501",
+    "quotation_number": "QUO-2026-0031",
+    "revision": 0,
+    "valid_until": "2027-01-06",
+    "is_variation": false,
+    "lines": [
+      {
+        "quote_line_ref": "ql-1",
+        "line_ref": "hl-1",
+        "description": "Calibration, infusion pump IP-100",
+        "qty": 1,
+        "unit_price": {
+          "amount_minor": 250000,
+          "currency": "PHP"
+        },
+        "line_total": {
+          "amount_minor": 250000,
+          "currency": "PHP"
+        }
+      },
+      {
+        "quote_line_ref": "ql-2",
+        "line_ref": "hl-2",
+        "description": "Corrective repair, suction machine SX-2 (workshop)",
+        "qty": 1,
+        "unit_price": {
+          "amount_minor": 400000,
+          "currency": "PHP"
+        },
+        "line_total": {
+          "amount_minor": 400000,
+          "currency": "PHP"
+        }
+      }
+    ],
+    "subtotal": {
+      "amount_minor": 650000,
+      "currency": "PHP"
+    },
+    "discount": {
+      "amount_minor": 0,
+      "currency": "PHP"
+    },
+    "vat_rate_bp": 1200,
+    "vat": {
+      "amount_minor": 78000,
+      "currency": "PHP"
+    },
+    "total": {
+      "amount_minor": 728000,
+      "currency": "PHP"
+    },
+    "terms": "30 days from completion",
+    "scope_notes": "",
+    "exclusions": "Parts not listed",
+    "turnaround": "5 working days",
+    "issued_by": {
+      "name": "Dan Lim (fictional)",
+      "designation": "Service Coordinator",
+      "external_user_ref": "pu-0003",
+      "capacity": "coordinator",
+      "authority_basis": "Provider coordinator"
+    },
+    "document": {
+      "artifact_id": "a-q-5501-0",
+      "revision": 0
+    },
+    "internal_notes": "margin 40%"
+  }
+}

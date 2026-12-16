@@ -1,0 +1,292 @@
+/*
+ * Record pages and tables (docs/17-INFORMATION-LAYOUT.md).
+ *
+ * Detail pages follow one "object page" structure (after SAP Fiori's object page floorplan):
+ *   1. Record header: what it is (type), which one (number), its status, the one-line context.
+ *   2. Next-step strip: the next action and who is responsible.
+ *   3. Body: the work area (actions for the current step, then the record's content) and a summary
+ *      column (key facts, related records, people). On phones the summary comes right after the
+ *      next step, then the work area.
+ *
+ * Tables: header labels never wrap; record numbers never break; free text wraps inside a bounded
+ * column; long single words break instead of overflowing. On phones, tables marked .tbl-stack become
+ * one card per row with labels (filled from the header by the v-stack directive). Dense numeric
+ * tables (readings) keep their columns and scroll inside their own card.
+ */
+@layer components {
+  /* ---- Record header (docs/29 §14): one compact card so the record's tabs sit above the fold ----
+     type and number with status chips, one lead line, facts in one row, a slim stepper, the next step as one line. */
+  .record-header { @apply mb-3 flex flex-col rounded-xl border border-line bg-surface px-4 py-4 shadow-card sm:px-6; }
+  .record-header-top { @apply flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between; }
+  .record-header .record-eyebrow { @apply mb-1 text-[12.5px]; }
+  .record-header-state { @apply mt-1.5; }
+  .record-header-title { @apply flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[21px] leading-[1.2] font-semibold tracking-[-0.02em] text-ink sm:text-[24px]; }
+  .record-header-title .font-mono { @apply font-semibold tracking-[-0.01em]; }
+  .record-header-lead { @apply mt-1 text-[14px] text-ink-2; overflow-wrap: anywhere; }
+  .record-header-sub { @apply mt-2 text-[14px] text-ink-2; overflow-wrap: anywhere; }
+  .record-header-compact { @apply mb-3 flex items-center justify-between gap-3; }
+  .record-header-compact .btn { @apply h-8 px-2.5 text-[13px]; }
+  .record-header-top > .min-w-0 { @apply flex-1; }
+  .record-header-actions { @apply flex shrink-0 flex-wrap gap-2 lg:justify-end; }
+  .record-header-actions .btn { @apply h-8 shrink-0 px-3 text-[13px]; }
+  @media (max-width: 1023px) { .record-header-actions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -0.25rem; padding: 0.125rem 0.25rem; } }
+  /* Identity facts: one row on wide screens (the long client/site fact may take two lines), two columns on phones. */
+  .hfacts { @apply mt-3 grid gap-x-6 gap-y-2.5 border-t border-line pt-3; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+  .hfacts > div { @apply min-w-0; }
+  .hfacts dt { @apply text-[11.5px] text-ink-3; }
+  .hfacts dd { @apply mt-0.5 text-[13px] leading-snug text-ink; overflow-wrap: anywhere; }
+  .hfacts .hfacts-wide { grid-column: span 2; }
+  @media (min-width: 1024px) {
+    .hfacts { display: flex; gap: 0 2rem; }
+    .hfacts > div { flex: 0 0 auto; max-width: 14rem; }
+    .hfacts > .hfacts-wide { flex: 0 1 auto; max-width: 26rem; }
+    .hfacts > .hfacts-wide dd { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  }
+  @media (max-width: 479px) { .hfacts { grid-template-columns: 1fr 1fr; } .hfacts .hfacts-wide { grid-column: 1 / -1; } }
+
+  /* Slim stepper inside the header (ProgressSteps): one row of dots and one-line labels; narrow: "Step n of m". */
+  .record-header-progress { @apply mt-3 border-t border-line pt-3; container-type: inline-size; }
+  .sp { @apply grid items-center gap-x-4 gap-y-2; grid-template-columns: minmax(0, 1fr) auto; }
+  .sp-row { @apply grid min-w-0 grid-flow-col; grid-auto-columns: minmax(0, 1fr); }
+  .sp-step { @apply flex min-w-0 items-center gap-1.5; }
+  .sp-row .sp-step { @apply relative flex-col items-start gap-1 pr-2; }
+  .sp-row .sp-step:not(:last-child)::after { content: ''; @apply absolute top-[9px] right-1.5 left-[26px] h-px bg-line-strong; }
+  .sp-row .sp-step[data-state='done']:not(:last-child)::after { @apply bg-accent/70; }
+  .sp-row .sp-label { @apply max-w-full; }
+  .sp-dot { @apply grid size-[18px] shrink-0 place-items-center rounded-full border border-line-strong bg-surface text-[10px] leading-none font-semibold text-ink-3 tabular-nums; }
+  .sp-dot svg { @apply size-2.5; }
+  .sp-label { @apply truncate text-[12.5px] whitespace-nowrap text-ink-3; }
+  .sp-step[data-state='done'] .sp-dot { @apply border-accent bg-accent text-white; }
+  .sp-step[data-state='done'] .sp-label { @apply text-ink-2; }
+  .sp-step[data-state='current'] .sp-dot { @apply border-accent bg-accent-soft text-accent-ink ring-[3px] ring-accent/12; }
+  .sp-step[data-state='current'] .sp-label { @apply font-medium text-ink; }
+  .sp-step[data-state='blocked'] .sp-dot { @apply border-bad bg-bad text-white; }
+  .sp-step[data-state='blocked'] .sp-label { @apply font-medium text-bad; }
+  .sp-count { @apply text-[12px] whitespace-nowrap text-ink-3; }
+  .sp-narrow { display: none; }
+  .sp-narrow > summary { @apply flex cursor-pointer list-none items-center gap-3; }
+  .sp-narrow > summary::-webkit-details-marker { display: none; }
+  .sp-more { @apply shrink-0 text-[12.5px] font-medium text-accent-ink; }
+  .sp-narrow[open] .sp-more { @apply text-ink-3; }
+  .sp-bar { @apply col-span-2 hidden gap-[3px]; }
+  .sp-bar > span { @apply h-1 flex-1 rounded-full bg-line; }
+  .sp-bar > span[data-state='done'] { @apply bg-accent; }
+  .sp-bar > span[data-state='current'] { @apply bg-accent/40; }
+  .sp-bar > span[data-state='blocked'] { @apply bg-bad; }
+  /* Medium cards: labels only for the current step (the others keep theirs as a tooltip and for screen readers). */
+  @container (max-width: 820px) {
+    .sp-row .sp-step:not([data-state='current'], [data-state='blocked']) .sp-label { @apply sr-only; }
+  }
+  @container (max-width: 560px) {
+    .sp { grid-template-columns: minmax(0, 1fr); }
+    .sp-row, .sp-count { display: none; }
+    .sp-narrow { display: block; }
+    .sp-bar { @apply col-span-1 flex; }
+  }
+
+  /* The next step as one line under the stepper; green-tinted only when it is your step. */
+  .record-header-next { @apply mt-3; }
+  .next-line { @apply flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-line bg-canvas/70 px-3 py-2 text-[13.5px]; }
+  .next-line[data-mine='true'] { @apply border-accent/30 bg-accent-soft/55; }
+  .next-line-bad { @apply border-bad/25 bg-bad-soft/40; }
+  .next-line-icon { @apply grid size-5 shrink-0 place-items-center rounded-full border border-line bg-surface text-ink-3; }
+  .next-line[data-mine='true'] .next-line-icon { @apply border-accent bg-accent text-white; }
+  .next-line-bad .next-line-icon { @apply border-bad/40 text-bad; }
+  .next-line-done .next-line-icon { @apply border-ok/40 text-ok; }
+  .next-line-text { @apply min-w-0 leading-snug; flex: 1 1 10rem; overflow-wrap: anywhere; }
+  .next-line-k { @apply mr-1.5 text-[12.5px] font-medium text-ink-3; }
+  .next-line-action { @apply font-medium text-ink; }
+  .next-line-owner { @apply text-ink-3; }
+  .next-line-owner::before { content: ' — '; }
+
+  /* ---- Next step: one slim bar. Green marks your own step; red only a blocked or overdue one.
+   *      The words always say it; the colour only repeats it. -------------------------------- */
+  .next-step { @apply mb-4 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2.5 rounded-xl border border-line bg-surface px-4 py-3 text-[13.5px] shadow-card sm:grid-cols-[auto_minmax(0,1fr)_auto]; }
+  .next-step-icon { @apply grid size-8 place-items-center rounded-full bg-sunken text-ink-3; }
+  .next-step-label { @apply flex flex-wrap items-center gap-2 text-[11.5px] font-medium tracking-[0.01em] text-ink-3; }
+  .next-step-action { @apply mt-0.5 text-[14.5px] font-semibold text-ink; overflow-wrap: anywhere; }
+  .next-step-note { @apply font-normal text-ink-3; }
+  .next-step-side { @apply col-span-2 flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 sm:col-span-1 sm:justify-end; }
+  .next-step-owner { @apply inline-flex items-center gap-2 text-[13px] text-ink-2; }
+  .next-step-avatar { @apply grid size-6 shrink-0 place-items-center rounded-full border border-line bg-canvas text-ink-3; }
+  .next-step[data-mine='true'] { @apply border-accent/35; }
+  .next-step[data-mine='true'] .next-step-icon { @apply bg-accent text-white; }
+  .next-step-bad { @apply border-bad/30; }
+  .next-step-bad .next-step-icon { @apply bg-bad-soft text-bad; }
+  .next-step-bad .next-step-label { @apply text-bad; }
+  .next-step-warn[data-mine='true'] .next-step-icon { @apply bg-warn text-white; }
+  .next-step-done .next-step-icon { @apply bg-accent-soft text-ok; }
+  .step-tag { @apply inline-flex items-center rounded-[5px] px-1.5 py-[2px] text-[11px] leading-[14px] font-semibold; }
+  .step-tag[data-step-owner='you'] { @apply bg-accent text-white; }
+  .step-tag[data-step-owner='other'] { @apply bg-sunken text-ink-2; }
+
+  /* ---- Body grid ----------------------------------------------------------------------- */
+  /* DOM order = phone order: summary (.record-aside), work area (.record-main), related records
+   * (.record-related). On wide screens summary and related share the right column. */
+  .record-grid { @apply grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]; }
+  .record-main { @apply min-w-0 space-y-4; }
+  .record-aside, .record-related { @apply min-w-0 space-y-4; }
+  @media (min-width: 1024px) {
+    .record-grid { grid-template-rows: auto 1fr; }
+    .record-grid > .record-aside { grid-column: 2; grid-row: 1; }
+    .record-grid > .record-related { grid-column: 2; grid-row: 2; align-self: start; }
+    .record-grid > .record-main { grid-column: 1; grid-row: 1 / span 2; }
+  }
+
+  /* ---- Sections: quiet headed panels; the one where the current step is done carries the rail ---- */
+  .rsection { @apply relative overflow-hidden rounded-xl border border-line bg-surface shadow-card; }
+  .rsection-head { @apply flex flex-wrap items-start justify-between gap-x-3 gap-y-2 border-b border-line px-5 py-3.5; }
+  .rsection-title { @apply flex flex-wrap items-center gap-2 text-[15px] font-semibold text-ink; }
+  .rsection-count { @apply rounded-[5px] bg-sunken px-1.5 text-[12px] font-medium text-ink-2 tabular-nums; }
+  .rsection-desc { @apply mt-0.5 text-[12.5px] text-ink-3; }
+  .rsection-body { @apply space-y-3 px-5 py-4; }
+  .rsection-body.flush { @apply p-0; }
+  .rsection-head.no-border { @apply border-b-0 pb-0; }
+  .rsection-tone-action { @apply overflow-hidden border-accent/35; }
+  .rsection-tone-action::before { content: ''; @apply absolute inset-y-0 left-0 w-1 bg-accent; }
+
+  /* ---- docs/25: small buttons, quiet tags, record tabs and the preparation checklist ------ */
+  .btn-sm { @apply h-8 px-2.5 text-[13px]; }
+  .tag { @apply inline-flex items-center rounded-[5px] border border-line-strong bg-surface px-1.5 py-[3px] text-[11.5px] leading-[14px] font-medium text-ink-2; }
+  /* Record tabs stay stuck under the 56 px top bar once the header scrolls away (docs/29 §14). */
+  .rtabs { @apply sticky top-14 z-[15] -mx-1 mb-4 flex gap-0.5 overflow-x-auto border-b border-line bg-canvas/92 px-1 backdrop-blur-md; scrollbar-width: none; }
+  .rtabs::-webkit-scrollbar { display: none; }
+  .rtab { @apply relative -mb-px inline-flex h-10 shrink-0 items-center border-b-2 border-transparent px-3 text-[13.5px] font-medium text-ink-3 hover:border-line-strong hover:text-ink; transition: color var(--dur-2) var(--ease-standard), border-color var(--dur-2) var(--ease-standard); }
+  .rtab[aria-selected='true'] { @apply border-accent text-ink; }
+  .rtab .rsection-count { @apply ml-1; }
+  .prep { @apply divide-y divide-line; }
+  .prep-row { @apply flex flex-wrap items-center gap-x-3 gap-y-1.5 py-2.5 first:pt-0 last:pb-0; }
+  .prep-mark { @apply grid size-6 shrink-0 place-items-center rounded-full text-[12px] font-bold; }
+  .prep-mark.done { @apply bg-ok-soft text-ok; }
+  .prep-mark.todo { @apply bg-warn-soft text-warn; }
+  .prep-mark.na { @apply bg-sunken text-ink-3; }
+  .prep-text { @apply min-w-0 flex-1 basis-48; }
+  .prep-label { @apply text-[12.5px] text-ink-3; }
+  .prep-value { @apply text-[14px] font-medium text-ink; overflow-wrap: anywhere; }
+  .who-line { @apply text-[12.5px] text-ink-3; }
+
+  /* ---- Fact list (summary column, label above value) ----------------------------------- */
+  .factlist { @apply divide-y divide-line text-[13.5px]; }
+  .factlist > div { @apply grid grid-cols-[8.5rem_minmax(0,1fr)] gap-3 py-2 first:pt-0 last:pb-0; }
+  .factlist dt { @apply text-ink-3; }
+  .factlist dd { @apply min-w-0 text-ink; overflow-wrap: anywhere; }
+  .factlist.stacked > div { @apply grid-cols-1 gap-0.5; }
+
+  /* ---- Field groups in forms and dialogs ----------------------------------------------- */
+  .form-group { @apply space-y-3 rounded-lg border border-line p-3.5; }
+  .form-group > legend { @apply px-1 text-[13px] font-semibold text-ink; }
+  .form-grid { @apply grid gap-3 sm:grid-cols-2; }
+  .form-actions { @apply flex flex-wrap items-center gap-2 pt-1; }
+  .hint { @apply text-[12.5px] text-ink-3; }
+
+  /* ---- Table cells --------------------------------------------------------------------- */
+  /* Long words break instead of overflowing; record numbers (monospace or .col-id) never break. */
+  .tbl td, .data-table td { overflow-wrap: break-word; }
+  .tbl td:first-child, .data-table td:first-child { white-space: normal; }
+  .tbl .font-mono, .tbl .col-id, .tbl .nowrap, .tbl .col-date, .tbl .col-status { white-space: nowrap; overflow-wrap: normal; }
+  .tbl .col-num { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+  .tbl .col-text { min-width: 11rem; max-width: 26rem; overflow-wrap: anywhere; }
+  .tbl .col-name { min-width: 8rem; max-width: 18rem; overflow-wrap: anywhere; }
+  .tbl .col-actions { white-space: nowrap; text-align: right; width: 1%; }
+  /* Accessible clamp: full text stays in the DOM (and in title); two lines are shown. */
+  .clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .sub { @apply mt-0.5 block text-[12.5px] text-ink-3; }
+}
+
+/* ---- Stacked tables on phones ------------------------------------------------------------ */
+@media (max-width: 767.98px) {
+  .table-region:has(> .tbl-stack), .overflow-x-auto:has(> .tbl-stack) { overflow: visible; contain: none; }
+  .card:has(> .table-region > .tbl-stack), .card:has(> .tbl-stack) { border: 0; background: transparent; }
+  .tbl.tbl-stack { min-width: 0 !important; border-spacing: 0; }
+  .tbl.tbl-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tbl.tbl-stack, .tbl.tbl-stack tbody { display: block; }
+  .tbl.tbl-stack tbody { display: flex; flex-direction: column; gap: 0.5rem; }
+  .tbl.tbl-stack tr { display: block; border: 1px solid var(--color-line); border-radius: 8px; background: var(--color-surface); padding: 0.6rem 0.85rem; }
+  /* Each cell: label in a fixed left column (absolutely placed), content flows normally beside it. */
+  .tbl.tbl-stack td {
+    display: block; position: relative; padding: 0.3rem 0 0.3rem 6.75rem !important;
+    border: 0 !important; white-space: normal; max-width: none; min-width: 0; text-align: left; overflow-wrap: anywhere;
+  }
+  .tbl.tbl-stack td::before { content: attr(data-label); position: absolute; left: 0; top: 0.35rem; width: 6.25rem; color: var(--color-ink-3); font-size: 12.5px; line-height: 1.35; }
+  .tbl.tbl-stack td:first-child { padding: 0 0 0.45rem 0 !important; margin-bottom: 0.2rem; border-bottom: 1px solid var(--color-line) !important; font-size: 14.5px; }
+  .tbl.tbl-stack .font-mono, .tbl.tbl-stack .nowrap { white-space: normal; }
+  .tbl.tbl-stack td:first-child::before { content: none; }
+  .tbl.tbl-stack td[data-label=''], .tbl.tbl-stack td:not([data-label]) { padding-left: 0 !important; }
+  .tbl.tbl-stack td[data-label='']::before, .tbl.tbl-stack td:not([data-label])::before { content: none; }
+  .tbl.tbl-stack td:empty { display: none; }
+  .tbl.tbl-stack td.col-actions { text-align: left; }
+  .tbl.tbl-stack td[colspan] { padding-left: 0 !important; }
+  .tbl.tbl-stack td[colspan]::before { content: none; }
+  .tbl.tbl-stack tr:hover td { background: transparent; }
+  /* Phones have the width for the whole name: no one-line clamp in a card. */
+  .tbl.tbl-stack .clamp-1 { -webkit-line-clamp: 3; }
+}
+
+/* A dense table that should fit its section on wide screens (readings): narrower minimum than the
+ * generic scroll tables; phones still scroll it inside its own box. */
+.table-region > .tbl.tbl-fit, .tbl.tbl-fit { min-width: 40rem; }
+.tbl.tbl-fit th, .tbl.tbl-fit td { padding-left: 0.6rem; padding-right: 0.6rem; }
+
+/* Record history timeline (components/record/RecordHistory.vue, docs/17 §6). */
+@layer components {
+  .rhist { @apply space-y-4 text-[13.5px]; }
+  .rhist-date { @apply mb-1.5 text-[12px] font-semibold tracking-wide text-ink-3 uppercase; }
+  .rhist-list { @apply ml-1.5 border-l border-line; }
+  .rhist-item { @apply relative flex gap-3 pb-3 pl-4 last:pb-0; }
+  .rhist-dot { @apply absolute top-[7px] -left-[5px] size-2.5 rounded-full border-2 border-surface bg-line-strong; }
+  .rhist-line { @apply flex flex-wrap items-baseline gap-x-2 gap-y-0.5; }
+  .rhist-time { @apply text-[12px] text-ink-3; }
+  .rhist-change { @apply rounded bg-sunken px-1.5 text-[12.5px] text-ink-2; }
+  .rhist-reason { @apply mt-0.5 text-ink-2 [overflow-wrap:anywhere]; }
+  .rhist-meta { @apply mt-0.5 text-[12.5px] text-ink-2 [overflow-wrap:anywhere]; }
+  .rhist-details { @apply mt-1 text-[12.5px]; }
+  .rhist-details summary { @apply cursor-pointer text-ink-3 hover:text-ink; }
+  .rhist-details dl { @apply mt-1 grid grid-cols-[minmax(6rem,auto)_1fr] gap-x-3 gap-y-0.5 rounded-md bg-sunken/60 p-2; }
+  .rhist-details dt { @apply text-ink-3 capitalize; }
+  .rhist-details dd { @apply min-w-0 font-mono text-[12px] [overflow-wrap:anywhere] text-ink-2; }
+}
+
+/* ---- Job progress stepper (components/record/JobProgress.vue, docs/29 §11) ---- */
+@layer components {
+  .progress-card { @apply mb-6 rounded-xl border border-line bg-surface px-5 pt-3.5 pb-4 shadow-card; }
+  .jp { @apply mt-3 grid gap-x-2 gap-y-3; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); }
+  .jp-step { @apply relative flex items-start gap-2.5; }
+  .jp-mark { @apply relative z-10 grid size-6 shrink-0 place-items-center rounded-full border border-line-strong bg-surface text-[11.5px] font-semibold text-ink-3 tabular-nums; }
+  .jp-mark svg { @apply size-3.5; }
+  .jp-label { @apply block pt-0.5 text-[13px] leading-tight font-medium text-ink-3; }
+  .jp-note { @apply mt-0.5 block text-[12px] leading-snug text-ink-3; overflow-wrap: anywhere; }
+  :is(.jp-step, .ck-row)[data-state='done'] .jp-mark { @apply border-accent bg-accent text-white; }
+  :is(.jp-step, .ck-row)[data-state='done'] .jp-label { @apply text-ink; }
+  :is(.jp-step, .ck-row)[data-state='current'] .jp-mark { @apply border-accent bg-accent-soft text-accent-ink ring-4 ring-accent/10; }
+  :is(.jp-step, .ck-row)[data-state='current'] .jp-label { @apply text-ink; }
+  :is(.jp-step, .ck-row)[data-state='current'] .jp-note { @apply text-accent-ink; }
+  :is(.jp-step, .ck-row)[data-state='blocked'] .jp-mark { @apply border-bad bg-bad text-white; }
+  :is(.jp-step, .ck-row)[data-state='blocked'] .jp-label, :is(.jp-step, .ck-row)[data-state='blocked'] .jp-note { @apply text-bad; }
+  /* Connector line between steps on wide screens (one row). */
+  @media (min-width: 1024px) {
+    .jp { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; }
+    .jp-step:not(:last-child)::after { content: ''; @apply absolute top-3 right-1 left-8 h-px bg-line-strong; }
+    .jp-step[data-state='done']:not(:last-child)::after { @apply bg-accent; }
+    .jp-step { @apply flex-col gap-2; }
+    .jp-step > .min-w-0 { @apply pr-2; }
+  }
+}
+@layer components {
+  /* Completion checklist (Documents & completion): one row per requirement, with its record. */
+  .ck-row { @apply grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-x-3 gap-y-1 px-5 py-3 sm:grid-cols-[1.5rem_minmax(0,1fr)_auto]; }
+  .ck-row .jp-label { @apply pt-0.5 text-[13.5px]; }
+  .ck-row .jp-note { @apply text-[12.5px]; }
+  .ck-tag { @apply mt-1 inline-block rounded bg-sunken px-1.5 py-px text-[11.5px] text-ink-3; }
+  .ck-link { @apply col-start-2 text-[13px] sm:col-start-3 sm:self-center; }
+}
+@layer components {
+  /* Detail pages with their own header block (instrument, movement, inventory item, training session):
+     the same card as the record header. */
+  .detail-head { @apply rounded-xl border border-line bg-surface px-5 py-5 shadow-card sm:px-6; }
+  .detail-head .page-title .h1 { @apply text-[24px] leading-[1.15] sm:text-[28px]; }
+}
+
+/* Tab strips on other record pages stay stuck under the 56 px top bar too (docs/29 §14). */
+.tabs-sticky { position: sticky; top: 3.5rem; z-index: 15; background: color-mix(in srgb, var(--color-canvas) 92%, transparent); backdrop-filter: blur(12px); }
+@media print { .rtabs, .tabs-sticky { position: static; } }

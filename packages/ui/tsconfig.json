@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "noEmit": true,
+    "allowImportingTsExtensions": true, "lib": ["ES2022", "DOM", "DOM.Iterable"], "jsx": "preserve", "types": ["vite/client", "node"] },
+  "include": ["src/**/*.ts", "src/**/*.vue", "vite-surface.ts"]
+}

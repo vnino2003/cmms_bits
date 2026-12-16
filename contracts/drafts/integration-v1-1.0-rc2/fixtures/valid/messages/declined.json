@@ -1,0 +1,14 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z000000000000000S",
+  "event_type": "service_request.declined",
+  "sender_system_id": "demo-provider-01",
+  "recipient_system_id": "hospital-a-cmms-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 2,
+  "occurred_at": "2026-12-07T01:34:00Z",
+  "data": {
+    "reason": "Model is outside the services we offer."
+  }
+}

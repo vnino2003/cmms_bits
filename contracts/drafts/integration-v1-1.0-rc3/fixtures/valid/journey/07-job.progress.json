@@ -1,0 +1,21 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z0000000000000007",
+  "event_type": "job.progress",
+  "sender_system_id": "demo-provider-01",
+  "recipient_system_id": "hospital-a-cmms-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 1,
+  "occurred_at": "2026-12-07T01:41:00Z",
+  "data": {
+    "line_ref": "hl-1",
+    "job_number": "JOB-2026-0101",
+    "line_status": "authorized",
+    "authorization": {
+      "basis": "quotation",
+      "quotation_id": "q-5501",
+      "revision": 0
+    }
+  }
+}

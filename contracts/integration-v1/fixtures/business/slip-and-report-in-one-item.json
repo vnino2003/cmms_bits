@@ -1,0 +1,69 @@
+{
+  "description": "One item names the unit-return set but lists the return slip and the service report. The artifacts must equal exactly that set.",
+  "after": [
+    "fixtures/valid/journey/01-service_request.submitted.json",
+    "fixtures/valid/journey/02-service_request.received.json",
+    "fixtures/valid/journey/03-service_request.clarification_requested.json",
+    "fixtures/valid/journey/04-service_request.clarification_response.json",
+    "fixtures/valid/journey/05-quotation.issued.json",
+    "fixtures/valid/journey/06-quotation.decision.json",
+    "fixtures/valid/journey/07-job.progress.json",
+    "fixtures/valid/journey/08-job.progress.json",
+    "fixtures/valid/journey/09-visit.scheduled.json",
+    "fixtures/valid/journey/10-visit.scheduled.json",
+    "fixtures/valid/journey/11-custody.received.json",
+    "fixtures/valid/journey/12-job.progress.json",
+    "fixtures/valid/journey/13-job.progress.json",
+    "fixtures/valid/journey/14-artifact.released.json",
+    "fixtures/valid/journey/15-job.progress.json",
+    "fixtures/valid/journey/16-artifact.released.json",
+    "fixtures/valid/journey/17-artifact.released.json",
+    "fixtures/valid/journey/18-custody.returned.json",
+    "fixtures/valid/journey/19-artifact.released.json"
+  ],
+  "message": {
+    "contract_version": "1.0",
+    "message_id": "01JF7Q8M0Z000000000000R020",
+    "idempotency_key": "idem-r2-b20",
+    "event_type": "receipt.submitted",
+    "sender_system_id": "hospital-a-cmms-01",
+    "recipient_system_id": "demo-provider-01",
+    "connection_id": "conn-7f3a",
+    "correlation_id": "case-hosp-a-sr-2026-0001",
+    "entity_revision": 1,
+    "occurred_at": "2026-12-07T02:03:00Z",
+    "data": {
+      "receipts": [
+        {
+          "set_ref": "rs-0004",
+          "line_ref": "hl-2",
+          "artifacts": [
+            {
+              "artifact_id": "a-rs-0008",
+              "revision": 0
+            },
+            {
+              "artifact_id": "a-sr-0002",
+              "revision": 0
+            }
+          ],
+          "units_returned": true
+        }
+      ],
+      "outcome": "acknowledged",
+      "method": "electronic",
+      "received_date": "2026-12-16",
+      "actor": {
+        "name": "Carla Santos (fictional)",
+        "designation": "Biomedical Technician",
+        "external_user_ref": "hu-1050",
+        "capacity": "biomed_receiver",
+        "authority_basis": "Designated receiver of provider deliverables"
+      }
+    }
+  },
+  "expect": {
+    "http": 422,
+    "code": "validation_failed"
+  }
+}

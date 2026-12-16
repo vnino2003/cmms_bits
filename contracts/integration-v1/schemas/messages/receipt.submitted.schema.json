@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/messages/receipt.submitted.schema.json",
+  "title": "receipt.submitted (command, hospital to provider) data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipts",
+    "outcome",
+    "method",
+    "received_date",
+    "actor"
+  ],
+  "properties": {
+    "receipts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "set_ref",
+          "line_ref",
+          "artifacts",
+          "units_returned"
+        ],
+        "properties": {
+          "set_ref": {
+            "$ref": "../common.schema.json#/$defs/ref"
+          },
+          "line_ref": {
+            "$ref": "../common.schema.json#/$defs/ref"
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "$ref": "../common.schema.json#/$defs/artifact_ref"
+            },
+            "minItems": 1,
+            "maxItems": 20
+          },
+          "units_returned": {
+            "type": "boolean"
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 200
+    },
+    "outcome": {
+      "enum": [
+        "acknowledged",
+        "concern"
+      ]
+    },
+    "concern_text": {
+      "$ref": "../common.schema.json#/$defs/optional_text"
+    },
+    "method": {
+      "enum": [
+        "electronic",
+        "signed_form"
+      ]
+    },
+    "evidence": {
+      "$ref": "../common.schema.json#/$defs/files"
+    },
+    "signer_name": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 200
+    },
+    "signed_date": {
+      "$ref": "../common.schema.json#/$defs/date"
+    },
+    "received_date": {
+      "$ref": "../common.schema.json#/$defs/date"
+    },
+    "actor": {
+      "$ref": "../common.schema.json#/$defs/actor"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "concern"
+          }
+        },
+        "required": [
+          "outcome"
+        ]
+      },
+      "then": {
+        "required": [
+          "concern_text"
+        ],
+        "properties": {
+          "concern_text": {
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "signed_form"
+          }
+        },
+        "required": [
+          "method"
+        ]
+      },
+      "then": {
+        "required": [
+          "evidence",
+          "signer_name",
+          "signed_date"
+        ],
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          },
+          "signer_name": {
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

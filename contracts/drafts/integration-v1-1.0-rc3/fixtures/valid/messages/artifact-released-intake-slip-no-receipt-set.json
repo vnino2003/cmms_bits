@@ -1,0 +1,32 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z000000000000R007",
+  "event_type": "artifact.released",
+  "sender_system_id": "demo-provider-01",
+  "recipient_system_id": "hospital-a-cmms-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 1,
+  "occurred_at": "2026-12-07T01:55:30Z",
+  "data": {
+    "artifact_id": "a-rs-0007",
+    "document_number": "RS-2026-0007",
+    "kind": "receiving_slip",
+    "revision": 0,
+    "template_revision": "RS-T1",
+    "line_ref": "hl-2",
+    "issuer": {
+      "name": "Dan Lim (fictional)",
+      "designation": "Service Coordinator",
+      "external_user_ref": "pu-0003",
+      "capacity": "coordinator",
+      "authority_basis": "Provider coordinator"
+    },
+    "issued_at": "2026-12-10T02:00:00Z",
+    "file": {
+      "mime": "application/pdf",
+      "size_bytes": 40211,
+      "sha256": "5c2e9a7b1d3f4e6a8c0b2d4f6e8a0c2b4d6f8e0a2c4b6d8f0e2a4c6b8d0f2e4a"
+    }
+  }
+}

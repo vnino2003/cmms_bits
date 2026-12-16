@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/api/pairing-proposal-request.schema.json",
+  "title": "POST pairing/proposals body (no bearer credential; the invitation authenticates this one call)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "contract_release",
+    "invitation",
+    "pickup_secret_sha256",
+    "hospital"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$"
+    },
+    "contract_release": {
+      "$ref": "../common.schema.json#/$defs/contract_release"
+    },
+    "invitation": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 200
+    },
+    "pickup_secret_sha256": {
+      "$ref": "../common.schema.json#/$defs/sha256"
+    },
+    "hospital": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system_id",
+        "organization_name",
+        "installation_label",
+        "admin_contact"
+      ],
+      "properties": {
+        "system_id": {
+          "$ref": "../common.schema.json#/$defs/ref"
+        },
+        "organization_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "installation_label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "admin_contact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "designation"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "designation": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "phone": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 50
+            },
+            "email": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 200
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/messages/quotation.expired.schema.json",
+  "title": "quotation.expired (event, provider to hospital) data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "quotation_id",
+    "revision",
+    "valid_until"
+  ],
+  "properties": {
+    "quotation_id": {
+      "$ref": "../common.schema.json#/$defs/ref"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "valid_until": {
+      "$ref": "../common.schema.json#/$defs/date"
+    }
+  }
+}

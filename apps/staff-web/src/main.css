@@ -1,0 +1,11 @@
+/* Shared design tokens and base styles; Tailwind scans this app and the shared UI package. */
+@import '../../../packages/ui/src/style.css';
+@source '../../../packages/ui/src';
+/* Staff-only design layer: tokens and primitives for the internal workspace (not loaded by the public site). */
+@import './styles/staff.css';
+/* Overview dashboard (docs/29 §10). */
+@import './styles/overview.css';
+/* Record pages and tables (docs/17). */
+@import './styles/records.css';
+/* List toolbar: views, search, filters, chips (docs/17). */
+@import './styles/lists.css';

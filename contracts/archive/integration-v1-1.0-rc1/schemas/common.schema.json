@@ -1,0 +1,323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/common.schema.json",
+  "title": "integration-v1 shared value objects",
+  "$defs": {
+    "ulid": {
+      "type": "string",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9._:-]+$",
+      "description": "Opaque id. Never a local database UUID, email or credential."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Human-readable record number (e.g. PROV-REQ-2026-0045). A label, never authentication."
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "YYYY-MM-DD, Asia/Manila business date"
+    },
+    "datetime": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+      "description": "RFC 3339, UTC (Z)"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "short_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "optional_text": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 4000
+    },
+    "money": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount_minor",
+        "currency"
+      ],
+      "properties": {
+        "amount_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "currency": {
+          "const": "PHP"
+        }
+      }
+    },
+    "service": {
+      "enum": [
+        "corrective",
+        "pm",
+        "calibration",
+        "inspection"
+      ],
+      "description": "corrective = provider \"repair\" (clarification C1)"
+    },
+    "line_status": {
+      "enum": [
+        "authorized",
+        "scheduled",
+        "in_progress",
+        "on_hold",
+        "awaiting_document",
+        "completed",
+        "closed_with_exception",
+        "cancelled"
+      ]
+    },
+    "outcome": {
+      "enum": [
+        "pass",
+        "fail",
+        "pass_with_limitation",
+        "measurements_only",
+        "not_performed"
+      ]
+    },
+    "artifact_kind": {
+      "enum": [
+        "calibration_certificate",
+        "service_report",
+        "service_summary",
+        "receiving_slip",
+        "completion_acknowledgment",
+        "quotation"
+      ]
+    },
+    "capacity": {
+      "enum": [
+        "requester",
+        "approver_within_limit",
+        "approver_above_limit",
+        "biomed_receiver",
+        "department_head",
+        "issuer",
+        "reviewer",
+        "coordinator"
+      ]
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "designation",
+        "external_user_ref",
+        "capacity",
+        "authority_basis"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "designation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "external_user_ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "capacity": {
+          "$ref": "#/$defs/capacity"
+        },
+        "authority_basis": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      },
+      "description": "Actor assertion: a statement by the sending organization, recorded as such. Never a login or a local decision on the receiving side."
+    },
+    "file_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file_ref",
+        "file_name",
+        "mime",
+        "size_bytes",
+        "sha256",
+        "kind"
+      ],
+      "properties": {
+        "file_ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "file_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "mime": {
+          "enum": [
+            "application/pdf",
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10485760
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "kind": {
+          "enum": [
+            "photo",
+            "document",
+            "signed_form",
+            "purchase_order",
+            "quotation_copy"
+          ]
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/file_entry"
+      },
+      "minItems": 0,
+      "maxItems": 20
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit_ref",
+        "name"
+      ],
+      "properties": {
+        "unit_ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "asset_no": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "manufacturer": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "model": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "serial": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "department_name": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        }
+      }
+    },
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "revision"
+      ],
+      "properties": {
+        "artifact_id": {
+          "$ref": "#/$defs/ref"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "authorization": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "basis",
+            "quotation_id",
+            "revision"
+          ],
+          "properties": {
+            "basis": {
+              "const": "quotation"
+            },
+            "quotation_id": {
+              "$ref": "#/$defs/ref"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "basis",
+            "contract_ref",
+            "contract_number"
+          ],
+          "properties": {
+            "basis": {
+              "const": "contract"
+            },
+            "contract_ref": {
+              "$ref": "#/$defs/ref"
+            },
+            "contract_number": {
+              "$ref": "#/$defs/label"
+            }
+          }
+        }
+      ],
+      "description": "Clarification C2: how a line was authorized."
+    }
+  }
+}

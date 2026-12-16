@@ -1,0 +1,22 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z000000000000000T",
+  "idempotency_key": "idem-0026",
+  "event_type": "service_request.withdrawal_requested",
+  "sender_system_id": "hospital-a-cmms-01",
+  "recipient_system_id": "demo-provider-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 2,
+  "occurred_at": "2026-12-07T01:35:00Z",
+  "data": {
+    "reason": "Unit replaced under warranty.",
+    "requested_by": {
+      "name": "Ana Reyes (fictional)",
+      "designation": "Biomedical Engineer",
+      "external_user_ref": "hu-1042",
+      "capacity": "requester",
+      "authority_basis": "Referral owner for the work order"
+    }
+  }
+}

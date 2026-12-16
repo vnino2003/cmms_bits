@@ -1,0 +1,25 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z000000000000000M",
+  "event_type": "service_case.closed",
+  "sender_system_id": "demo-provider-01",
+  "recipient_system_id": "hospital-a-cmms-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 1,
+  "occurred_at": "2026-12-07T02:04:00Z",
+  "data": {
+    "provider_reference": "REQ-2026-0045",
+    "closed_at": "2026-12-17T02:00:00Z",
+    "lines": [
+      {
+        "line_ref": "hl-1",
+        "final_status": "completed"
+      },
+      {
+        "line_ref": "hl-2",
+        "final_status": "completed"
+      }
+    ]
+  }
+}

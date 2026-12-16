@@ -1,0 +1,26 @@
+{
+  "contract_version": "2.0",
+  "message_id": "01JF7Q8M0Z0000000000000002",
+  "event_type": "service_request.received",
+  "sender_system_id": "demo-provider-01",
+  "recipient_system_id": "hospital-a-cmms-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 1,
+  "occurred_at": "2026-12-07T01:02:00Z",
+  "data": {
+    "provider_reference": "REQ-2026-0045",
+    "lines": [
+      {
+        "line_ref": "hl-1",
+        "provider_line_ref": "pl-9001",
+        "equipment_match": "linked"
+      },
+      {
+        "line_ref": "hl-2",
+        "provider_line_ref": "pl-9002",
+        "equipment_match": "pending_review"
+      }
+    ]
+  }
+}

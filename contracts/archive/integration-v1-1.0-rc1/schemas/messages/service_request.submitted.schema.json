@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/messages/service_request.submitted.schema.json",
+  "title": "service_request.submitted (command, hospital to provider) data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "hospital_reference",
+    "site_ref",
+    "contact",
+    "requester",
+    "description",
+    "lines"
+  ],
+  "properties": {
+    "hospital_reference": {
+      "$ref": "../common.schema.json#/$defs/label"
+    },
+    "site_ref": {
+      "$ref": "../common.schema.json#/$defs/ref"
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "designation": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 50
+        },
+        "email": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        }
+      }
+    },
+    "requester": {
+      "$ref": "../common.schema.json#/$defs/actor"
+    },
+    "description": {
+      "$ref": "../common.schema.json#/$defs/text"
+    },
+    "preferred_schedule": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 500
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "line_ref",
+          "unit",
+          "service",
+          "fault_or_scope"
+        ],
+        "properties": {
+          "line_ref": {
+            "$ref": "../common.schema.json#/$defs/ref"
+          },
+          "unit": {
+            "$ref": "../common.schema.json#/$defs/unit"
+          },
+          "service": {
+            "$ref": "../common.schema.json#/$defs/service"
+          },
+          "fault_or_scope": {
+            "$ref": "../common.schema.json#/$defs/text"
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 200
+    },
+    "files": {
+      "$ref": "../common.schema.json#/$defs/files"
+    }
+  }
+}

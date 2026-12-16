@@ -1,0 +1,52 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z000000000000000G",
+  "event_type": "artifact.released",
+  "sender_system_id": "demo-provider-01",
+  "recipient_system_id": "hospital-a-cmms-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0001",
+  "entity_revision": 2,
+  "occurred_at": "2026-12-07T02:00:00Z",
+  "data": {
+    "artifact_id": "a-cal-0001r1",
+    "document_number": "CAL-2026-0001",
+    "kind": "calibration_certificate",
+    "revision": 1,
+    "template_revision": "CAL-T1",
+    "line_ref": "hl-1",
+    "outcome": "pass",
+    "issuer": {
+      "name": "Eva Tan (fictional)",
+      "designation": "Authorized Signatory",
+      "external_user_ref": "pu-0011",
+      "capacity": "issuer",
+      "authority_basis": "Signatory scope: infusion pump calibration"
+    },
+    "reviewer": {
+      "name": "Fe Go (fictional)",
+      "designation": "Technical Reviewer",
+      "external_user_ref": "pu-0012",
+      "capacity": "reviewer",
+      "authority_basis": "Technical review competency"
+    },
+    "issued_at": "2026-12-12T03:00:00Z",
+    "file": {
+      "mime": "application/pdf",
+      "size_bytes": 97002,
+      "sha256": "806650f4de7e5609aaa67a43f73b316f65f3e29017b93a4d4183cf4a3b8bc19d"
+    },
+    "supersedes": {
+      "artifact_id": "a-cal-0001",
+      "revision": 0
+    },
+    "amendment_reason": "Corrected serial number transcription",
+    "receipt_set": {
+      "set_ref": "rs-0002",
+      "set_kind": "documents",
+      "line_ref": "hl-1",
+      "artifact_count": 1,
+      "replaces_set_ref": "rs-0001"
+    }
+  }
+}

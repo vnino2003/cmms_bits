@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/api/events-ack.schema.json",
+  "title": "POST events/ack body",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cursor"
+  ],
+  "properties": {
+    "cursor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    }
+  }
+}

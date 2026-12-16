@@ -1,0 +1,62 @@
+# CLIENT-DEMO backend on the VPS (docs/CLIENT-DEMO-DEPLOYMENT.md). NOT the hospital CMMS.
+#
+#   Staff app : Vercel (scripts/vercel-build-staff.mjs), proxies /api/* to this server
+#   Database  : Supabase PostgreSQL (session pooler), schema "bsp", role bsp_app
+#   This file : the API (with its timers: e-mail outbox, reminders, quotation expiry) + Caddy (HTTPS)
+#
+#   cp deploy/demo/.env.example deploy/demo/.env      # fill in; never commit deploy/demo/.env
+#   docker compose -f deploy/demo/docker-compose.yml --env-file deploy/demo/.env up -d --build
+#
+# Uploaded files and issued PDFs live in BSP_UPLOADS_DIR on the VPS disk (bind mount): they survive
+# restarts, rebuilds and releases, and are backed up with the commands in the guide. They are served
+# only through the API (session + permission checks), never as public files.
+name: bsp-demo
+
+services:
+  api:
+    build: { context: ../.., dockerfile: Dockerfile, target: api }
+    image: bsp-api:${BSP_RELEASE:-current}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      BSP_PROFILE: production
+      BSP_DEPLOYMENT: demo
+      TRUST_PROXY: 'true'
+      BSP_HOST: 0.0.0.0
+      BSP_PORT: '8788'
+      BSP_UPLOAD_DIR: /data/uploads
+      BSP_STAFF_WEB_ORIGIN: https://${BSP_STAFF_DOMAIN:?set BSP_STAFF_DOMAIN}
+      # The public website is not deployed in the demo; its origin must still be a distinct host name.
+      BSP_PUBLIC_WEB_ORIGIN: https://${BSP_PUBLIC_DOMAIN:-public.invalid}
+    volumes:
+      - ${BSP_UPLOADS_DIR:-/srv/bsp-demo/uploads}:/data/uploads
+      - ./certs:/certs:ro
+    logging: { driver: json-file, options: { max-size: 10m, max-file: '5' } }
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:8788/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    # No published port: only Caddy reaches it.
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      BSP_API_DOMAIN: ${BSP_API_DOMAIN:?set BSP_API_DOMAIN}
+      BSP_STAFF_DOMAIN: ${BSP_STAFF_DOMAIN:?set BSP_STAFF_DOMAIN}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    logging: { driver: json-file, options: { max-size: 10m, max-file: '5' } }
+
+volumes:
+  caddy_data:
+  caddy_config:

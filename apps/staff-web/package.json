@@ -1,0 +1,28 @@
+{
+  "name": "@bsp/staff-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Staff application: sign-in and the internal workspace.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@bsp/shared": "*",
+    "@bsp/ui": "*",
+    "pinia": "3.0.4",
+    "qr-scanner": "1.4.2",
+    "vue": "^3.5.44",
+    "vue-router": "4.6.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-vue": "^6.0.10",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.3.5",
+    "vue-tsc": "^3.3.13"
+  }
+}

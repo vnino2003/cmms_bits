@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/api/pairing-proposal-response.schema.json",
+  "title": "Pairing proposal state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proposal_id",
+    "state",
+    "provider_system_id",
+    "provider_organization_name"
+  ],
+  "properties": {
+    "proposal_id": {
+      "$ref": "../common.schema.json#/$defs/ref"
+    },
+    "state": {
+      "enum": [
+        "pending_verification",
+        "pending_partner_approval",
+        "active",
+        "rejected",
+        "expired"
+      ]
+    },
+    "provider_system_id": {
+      "$ref": "../common.schema.json#/$defs/ref"
+    },
+    "provider_organization_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "connection_id": {
+      "$ref": "../common.schema.json#/$defs/ref"
+    },
+    "site_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "site_ref",
+          "name"
+        ],
+        "properties": {
+          "site_ref": {
+            "$ref": "../common.schema.json#/$defs/ref"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 200
+    },
+    "credential": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 200
+    },
+    "credential_hint": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12
+    }
+  },
+  "description": "Returned by POST pairing/proposals and GET pairing/proposals/:id. connection_id, site_refs and credential appear only when state = active; credential exactly once, and only to a GET presenting the pickup secret (header X-Pickup-Secret)."
+}

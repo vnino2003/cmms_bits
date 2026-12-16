@@ -1,0 +1,26 @@
+{
+  "name": "@bsp/public-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Public website: landing, services, quotation request, contact, training registration. No sign-in.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@bsp/shared": "*",
+    "@bsp/ui": "*",
+    "vue": "^3.5.44",
+    "vue-router": "4.6.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-vue": "^6.0.10",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.3.5",
+    "vue-tsc": "^3.3.13"
+  }
+}

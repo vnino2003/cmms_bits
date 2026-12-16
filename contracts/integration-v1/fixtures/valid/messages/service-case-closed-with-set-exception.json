@@ -1,0 +1,38 @@
+{
+  "contract_version": "1.0",
+  "message_id": "01JF7Q8M0Z000000000000R008",
+  "event_type": "service_case.closed",
+  "sender_system_id": "demo-provider-01",
+  "recipient_system_id": "hospital-a-cmms-01",
+  "connection_id": "conn-7f3a",
+  "correlation_id": "case-hosp-a-sr-2026-0002",
+  "entity_revision": 1,
+  "occurred_at": "2026-12-07T03:00:00Z",
+  "data": {
+    "provider_reference": "REQ-2026-0051",
+    "closed_at": "2026-12-30T02:00:00Z",
+    "lines": [
+      {
+        "line_ref": "hl-7",
+        "final_status": "closed_with_exception"
+      }
+    ],
+    "receipt_sets": [
+      {
+        "set_ref": "rs-0011",
+        "status": "acknowledged"
+      },
+      {
+        "set_ref": "rs-0012",
+        "status": "closed_without_receipt",
+        "reason": "No receipt after two reminders; exception recorded by the provider coordinator."
+      },
+      {
+        "set_ref": "rs-0013",
+        "status": "withdrawn",
+        "reason": "Report withdrawn: issued against the wrong unit."
+      }
+    ],
+    "note": "Line closed with exception; see receipt set statuses."
+  }
+}

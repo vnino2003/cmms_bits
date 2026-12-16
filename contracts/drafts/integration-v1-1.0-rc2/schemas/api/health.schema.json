@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/api/health.schema.json",
+  "title": "GET health response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "server_time",
+    "connection_state"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "ok",
+        "degraded"
+      ]
+    },
+    "server_time": {
+      "$ref": "../common.schema.json#/$defs/datetime"
+    },
+    "connection_state": {
+      "enum": [
+        "active",
+        "suspended",
+        "revoked"
+      ]
+    }
+  }
+}

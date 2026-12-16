@@ -1,0 +1,53 @@
+{
+  "provider_system_id": "demo-provider-01",
+  "contract_versions": [
+    "1.0"
+  ],
+  "contract_release": "1.0-rc2",
+  "commands": [
+    "service_request.submitted",
+    "service_request.clarification_response",
+    "service_request.withdrawal_requested",
+    "quotation.decision",
+    "receipt.submitted",
+    "concern.raised"
+  ],
+  "events": [
+    "service_request.received",
+    "service_request.clarification_requested",
+    "service_request.declined",
+    "service_request.withdrawal_acknowledged",
+    "service_request.withdrawal_refused",
+    "quotation.issued",
+    "quotation.superseded",
+    "quotation.expired",
+    "visit.scheduled",
+    "custody.received",
+    "custody.returned",
+    "job.progress",
+    "artifact.released",
+    "artifact.withdrawn",
+    "service_case.closed"
+  ],
+  "file_limits": {
+    "max_bytes": 10485760,
+    "mime": [
+      "application/pdf",
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "max_files_per_message": 20,
+    "file_ref_ttl_hours": 24
+  },
+  "poll_interval_seconds": 120,
+  "event_retention_days": 30,
+  "server_time": "2026-12-07T01:00:00Z",
+  "portal_decisions_allowed": false,
+  "site_refs": [
+    {
+      "site_ref": "site-main",
+      "name": "Main Campus"
+    }
+  ]
+}

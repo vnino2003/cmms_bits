@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/integration-v1/messages/service_request.withdrawal_requested.schema.json",
+  "title": "service_request.withdrawal_requested (command, hospital to provider) data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reason",
+    "requested_by"
+  ],
+  "properties": {
+    "reason": {
+      "$ref": "../common.schema.json#/$defs/text"
+    },
+    "requested_by": {
+      "$ref": "../common.schema.json#/$defs/actor"
+    }
+  }
+}

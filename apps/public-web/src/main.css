@@ -1,0 +1,3 @@
+/* Shared design tokens and base styles; Tailwind scans this app and the shared UI package. */
+@import '../../../packages/ui/src/style.css';
+@source '../../../packages/ui/src';

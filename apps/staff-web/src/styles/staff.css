@@ -1,0 +1,276 @@
+/*
+ * Staff workspace design layer — "Calibrated workbench" (docs/29-REDESIGN-DIRECTION.md).
+ *
+ * Imported ONLY by apps/staff-web, after the shared base (packages/ui/src/style.css). It sets the
+ * workspace tokens and restyles the shared primitives (.card, .tbl, .btn, .chip, .input, titles…) so
+ * every internal page follows one system. The public website imports the shared base without this
+ * file, so its marketing layout is unaffected.
+ *
+ *  - Green is a signal: the primary action, the active destination, focus and "your step". Never a fill.
+ *  - Dark brand rail for navigation; light workbench for content. Panels separate with 1px lines;
+ *    shadows only for overlays and for sticky bars once content scrolls under them.
+ *  - Radius 6 controls · 8 panels · 12 dialogs and sheets.
+ *  - Type: 14px body, 13px dense tables, 12px meta; titles 20–22px; record numbers in tabular figures.
+ *  - Status colour is always paired with a text label.
+ */
+@theme {
+  --color-canvas: #f6f7f6;
+  --color-surface: #ffffff;
+  --color-sunken: #f0f2f1;
+  --color-line: #e3e7e5;
+  --color-line-strong: #cdd3cf;
+  --color-ink: #101713;
+  --color-ink-2: #3c4641;
+  --color-ink-3: #5f6a64;
+
+  --color-accent-soft: #eaf5eb;
+  --color-signal: #3cc24a;
+  --color-rail: #0d1a12;
+  --color-rail-2: #16261c;
+  --color-rail-ink: #e8efe9;
+  --color-rail-ink-2: #a9b8ad;
+
+  /* Record numbers read like readouts: Inter with tabular figures and a slashed zero. */
+  --font-mono: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  --shadow-xs: 0 1px 1px rgb(15 23 18 / 0.04);
+  /* Surfaces sit on the canvas with a hairline and the faintest shadow (docs/29 §9). */
+  --shadow-card: 0 1px 2px rgb(16 23 19 / 0.04);
+  --shadow-lift: 0 1px 2px rgb(15 23 18 / 0.05), 0 6px 16px -8px rgb(15 23 18 / 0.14);
+  --shadow-bar: 0 1px 0 var(--color-line), 0 6px 12px -10px rgb(15 23 18 / 0.18);
+  --shadow-pop: 0 1px 3px rgb(15 23 18 / 0.08), 0 18px 44px -14px rgb(15 23 18 / 0.3);
+}
+
+@layer base {
+  body {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .font-mono, kbd, code {
+    /* No tnum here: Inter's tabular set widens the hyphens in JOB-2026-00019. Counts use .tnum. */
+    font-feature-settings: 'zero', 'cv11', 'ss01';
+  }
+  h1, h2, h3 { letter-spacing: -0.011em; }
+}
+
+@layer components {
+  /* ---- Page header (PageHeader and the legacy .page-title markup look the same) ----------- */
+  /* Calm, roomy page header: small context line, a confident title, one line of description. */
+  .page-header { @apply mb-7 gap-4; }
+  .page-header h1,
+  .h1 {
+    @apply text-[24px] leading-[1.15] font-semibold tracking-[-0.022em] text-ink sm:text-[28px];
+  }
+  .page-header .page-eyebrow,
+  .record-eyebrow {
+    @apply mb-1.5 inline-flex items-center gap-1.5 text-[13px] font-medium tracking-normal text-ink-3 normal-case;
+  }
+  .page-header .page-desc { @apply mt-2 max-w-3xl text-[14.5px] leading-relaxed text-ink-3; }
+  .record-eyebrow::before { content: none; }
+  .page-title { @apply min-w-0; }
+  .page-title + .muted, .page-title ~ p.muted { @apply mt-1; }
+
+  /* ---- Text ------------------------------------------------------------------------------- */
+  .section-title,
+  .h2 {
+    @apply mb-2 flex flex-wrap items-center gap-2 text-[15px] font-semibold tracking-[-0.008em] text-ink;
+  }
+  .muted { @apply text-[13.5px] text-ink-3; }
+  .eyebrow { @apply text-[11.5px] font-semibold tracking-[0.06em] text-ink-3 uppercase; }
+  .link { @apply font-medium text-accent-ink decoration-accent/40 underline-offset-[3px] hover:underline; }
+  .rec-id { @apply font-mono font-medium tabular-nums; }
+  /* A secondary state written as text under a title (instead of another badge). */
+  .state-line { @apply inline-flex items-center gap-1.5 text-[13px] text-ink-2; }
+  .state-line::before { content: ''; @apply size-1.5 shrink-0 rounded-full bg-current opacity-70; }
+
+  /* ---- Surfaces --------------------------------------------------------------------------- */
+  .card {
+    @apply rounded-xl border border-line bg-surface p-4 shadow-card sm:p-5;
+  }
+  .card.p-0 { @apply p-0; }
+  details.card > summary {
+    @apply -m-4 rounded-xl p-4 text-[14px] sm:-m-5 sm:p-5;
+  }
+  details.card[open] > summary { @apply mb-4; }
+  .panel { @apply rounded-xl border border-line bg-surface shadow-card; }
+  /* A panel with a header row (title, description, actions) over its content. */
+  .panel-head { @apply flex flex-wrap items-start justify-between gap-3 border-b border-line px-5 py-3.5; }
+  .panel-title { @apply text-[15px] font-semibold tracking-[-0.005em] text-ink; }
+  .panel-desc { @apply mt-0.5 text-[13px] leading-snug text-ink-3; }
+  .panel-body { @apply px-5 py-4; }
+  /* Rows inside a panel: hairline dividers, a soft hover. */
+  .rows > * + * { @apply border-t border-line; }
+  .row-link { @apply flex items-start gap-3.5 px-5 py-3.5 transition-colors hover:bg-canvas; }
+  /* A count that is also a filter: label over a large number (a calm summary, not a KPI tile). */
+  .stat { @apply block rounded-xl border border-line bg-surface px-4 py-3 shadow-card transition-[border-color,box-shadow] hover:border-line-strong; }
+  .stat-label { @apply block text-[13px] text-ink-3; }
+  .stat-value { @apply mt-0.5 block text-[22px] leading-tight font-semibold text-ink tabular-nums; }
+  .stat[data-zero='true'] .stat-value { @apply text-ink-3; }
+  .stat[aria-current='page'] { @apply border-accent shadow-[0_0_0_1px_var(--color-accent)]; }
+  .stat[aria-current='page'] .stat-label, .stat[aria-current='page'] .stat-value { @apply text-accent-ink; }
+  .well { @apply rounded-xl bg-sunken/70 px-4 py-3; }
+
+  /* ---- Fields ----------------------------------------------------------------------------- */
+  .field-input,
+  .input {
+    @apply rounded-lg text-[14px] shadow-card;
+    min-height: 36px;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+  .input-lg { min-height: 44px; font-size: 15px; }
+  .label { @apply mb-1 text-[13px] font-medium text-ink-2; }
+  .label .opt { @apply font-normal text-ink-3; }
+  .field-error { @apply mt-1 flex items-start gap-1 text-[12.5px] font-medium text-bad; }
+
+  /* ---- Buttons ---------------------------------------------------------------------------- */
+  .btn {
+    @apply h-9 gap-1.5 rounded-lg px-3.5 text-[13.5px] shadow-xs active:scale-100;
+    transition: background-color var(--dur-1) var(--ease-standard), border-color var(--dur-1) var(--ease-standard), color var(--dur-1) var(--ease-standard), box-shadow var(--dur-1) var(--ease-standard);
+  }
+  .btn:active:not(:disabled) { @apply bg-sunken; }
+  .btn-primary { @apply shadow-[0_1px_1px_rgb(0_60_0/0.2)]; }
+  .btn-primary:active:not(:disabled) { @apply bg-accent-ink; }
+  .btn-ghost { @apply border-transparent bg-transparent shadow-none hover:border-transparent hover:bg-sunken; }
+  .btn-lg { @apply h-11 px-5 text-[14.5px]; }
+  .btn-block { @apply w-full; }
+  .icon-btn { @apply grid size-9 shrink-0 place-items-center rounded-md text-ink-2 hover:bg-sunken hover:text-ink; }
+
+  /* Segmented control: a view switch (not navigation). */
+  .seg { @apply inline-flex rounded-md border border-line bg-sunken/60 p-0.5; }
+  .seg > button, .seg > a { @apply inline-flex h-7 items-center gap-1.5 rounded-[5px] px-2.5 text-[13px] font-medium text-ink-3 hover:text-ink; }
+  .seg > [aria-pressed='true'], .seg > [aria-current='page'] { @apply bg-surface text-ink shadow-[0_1px_2px_rgb(15_23_18/0.08)]; }
+
+  /* ---- Filter / queue switcher: a quiet segmented row (not pills) -------------------------- */
+  .chip {
+    @apply min-h-8 rounded-md border-line bg-surface px-2.5 py-1 text-[13px] text-ink-2 hover:border-line-strong hover:bg-canvas;
+  }
+  .chip[aria-pressed='true'] {
+    @apply border-accent/35 bg-accent-soft text-accent-ink hover:bg-accent-soft hover:text-accent-ink;
+  }
+
+  /* ---- Tables: sentence-case header, hairlines, 40px rows; 2-line cells for density -------- */
+  .data-table,
+  .tbl { @apply text-[13.5px]; }
+  .data-table th,
+  .tbl th {
+    @apply h-10 bg-surface px-4 py-2 text-[12.5px] font-medium tracking-normal text-ink-3 normal-case;
+  }
+  .data-table td,
+  .tbl td { @apply px-4 py-3; }
+  .tbl tbody tr:hover td, .data-table tbody tr:hover td { @apply bg-canvas; }
+  .card > .tbl, .card > .data-table { @apply rounded-xl; }
+  /* Two-line cell: the primary value over a quieter secondary line. */
+  .cell-2 { @apply flex min-w-0 flex-col; }
+  .cell-2 > :first-child { @apply text-ink; }
+  .cell-2 > :nth-child(n + 2) { @apply text-[12.5px] text-ink-3; }
+
+  /* ---- Key / value ------------------------------------------------------------------------ */
+  .kv { @apply gap-x-4 gap-y-2 text-[13.5px]; }
+
+  /* ---- Record facts strip (detail pages) -------------------------------------------------- */
+  .facts {
+    @apply grid gap-x-6 gap-y-3 rounded-lg border border-line bg-surface px-4 py-3 text-[13.5px] sm:grid-cols-2 lg:grid-cols-4;
+  }
+  .facts dt { @apply text-[12px] text-ink-3; }
+  .facts dd { @apply mt-0.5 min-w-0 text-ink; overflow-wrap: anywhere; }
+
+  /* ---- Callouts: one look for notes, warnings and gaps; a rail carries the tone ------------ */
+  .callout { @apply relative flex items-start gap-2.5 overflow-hidden rounded-lg border border-line bg-surface py-2.5 pr-3.5 pl-4 text-[13.5px] text-ink-2; }
+  .callout::before { content: ''; @apply absolute inset-y-0 left-0 w-[3px] bg-line-strong; }
+  .callout-info::before { @apply bg-info; }
+  .callout-warn { @apply bg-warn-soft/60 text-ink; }
+  .callout-warn::before { @apply bg-warn; }
+  .callout-ok::before { @apply bg-ok; }
+  .callout-bad { @apply bg-bad-soft/60 text-ink; }
+  .callout-bad::before { @apply bg-bad; }
+  .callout-accent { @apply bg-accent-soft/50 text-ink; }
+  .callout-accent::before { @apply bg-accent; }
+
+  /* ---- Disclosure ("About …", "More options"): a quiet expandable line ------------------- */
+  .about { @apply text-[13px] text-ink-2; }
+  .about > summary { @apply inline-flex cursor-pointer list-none items-center gap-1.5 rounded py-0.5 font-medium text-ink-3 select-none hover:text-ink; }
+  .about > summary::-webkit-details-marker { display: none; }
+  .about > summary::before {
+    content: ''; @apply size-3.5 shrink-0 transition-transform;
+    transition-duration: var(--dur-2);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6660' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .about[open] > summary::before { transform: rotate(90deg); }
+  .about > :not(summary) { @apply mt-1.5 leading-relaxed; }
+
+  /* ---- Every other disclosure in a page: one chevron instead of the browser's triangle ---- */
+  :where(main) details:not(.about, .card, .panel, .wo-fold, .lt-more) > summary { @apply flex cursor-pointer list-none items-center gap-2; }
+  :where(main) details:not(.about, .card, .panel, .wo-fold, .lt-more) > summary::-webkit-details-marker { display: none; }
+  :where(main) details:not(.about, .card, .panel, .wo-fold, .lt-more) > summary::before {
+    content: ''; @apply size-3.5 shrink-0;
+    transition: transform var(--dur-2) var(--ease-standard);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6660' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  :where(main) details:not(.about, .card, .panel, .wo-fold, .lt-more)[open] > summary::before { transform: rotate(90deg); }
+
+  /* ---- Empty state ------------------------------------------------------------------------- */
+  .empty { @apply rounded-xl border border-dashed border-line-strong px-5 py-10 text-center; }
+  .empty-title { @apply text-[14px] font-medium text-ink; }
+  .empty-text { @apply mx-auto mt-1 max-w-md text-[13px] text-ink-3; }
+}
+
+/* Shell spacing (no bottom dock on office pages, so nothing reserves space there). */
+.app-shell { --dock-space: 0px; }
+.workspace-main { padding-bottom: 3rem; }
+.toast-host { top: calc(3.75rem + env(safe-area-inset-top)); }
+@media (min-width: 1024px) { .toast-host { top: 4.25rem; } }
+.sticky-actions { bottom: 0; }
+
+/* Wide tables never widen the page: whatever directly holds a table scrolls sideways instead
+ * (dense readings, outbox, connection tables on phones). */
+:where(main) :where(*):has(> table.tbl, > table.data-table) { overflow-x: auto; min-width: 0; overscroll-behavior-x: contain; }
+
+@media (pointer: coarse) {
+  .btn { min-height: 44px; }
+  .btn-sm { min-height: 40px; }
+  .input, .field-input { min-height: 44px; }
+}
+
+@media print {
+  .workspace-sidebar, .desk-topbar, .app-topbar, .field-tabs { display: none !important; }
+}
+
+/* Side menu and drawer scroll, but without a visible scrollbar (docs/29 §13). */
+.workspace-sidebar, .drawer-panel { scrollbar-width: none; -ms-overflow-style: none; }
+.workspace-sidebar::-webkit-scrollbar, .drawer-panel::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-sidebar { transition: width 180ms cubic-bezier(0.2, 0, 0, 1); }
+}
+
+/* Top bar: the open record's state and step once its header has scrolled away (docs/29 §14). */
+.topbar-peek { display: flex; min-width: 0; flex: 0 1 auto; overflow: hidden; align-items: center; gap: 0.5rem; border-left: 1px solid var(--color-line); padding-left: 0.75rem; font-size: 12.5px; color: var(--color-ink-3); white-space: nowrap; }
+.peek-enter-active, .peek-leave-active { transition: opacity 160ms ease, transform 160ms ease; }
+.peek-enter-from, .peek-leave-to { opacity: 0; transform: translateY(3px); }
+@media (prefers-reduced-motion: reduce) { .peek-enter-active, .peek-leave-active { transition: none; } }
+
+/* Technician's bottom bar on phones (docs/29 §15). */
+.tech-dock { position: fixed; inset-inline: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--color-line); background: color-mix(in srgb, var(--color-surface) 94%, transparent); padding: 0.375rem 0.5rem calc(0.375rem + env(safe-area-inset-bottom)); backdrop-filter: blur(12px); }
+.tech-dock-item { display: flex; min-height: 3.25rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.125rem; border-radius: 0.75rem; font-size: 11.5px; font-weight: 500; color: var(--color-ink-3); }
+.tech-dock-item[aria-current='page'] { color: var(--color-accent-ink); background: var(--color-accent-soft); }
+/* docs/31: the role bar's main action (Scan for technicians) stands out without leaving the row; More opens the full menu. */
+.tech-dock-item { border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tech-dock-item:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+.tech-dock-item.is-primary .tech-dock-icon { display: grid; place-items: center; width: 2.75rem; height: 2rem; border-radius: 999px; background: var(--color-accent); color: #fff; }
+.tech-dock-item.is-primary[aria-current='page'] { background: transparent; }
+.tech-dock-item.is-primary[aria-current='page'] .tech-dock-icon { box-shadow: 0 0 0 3px var(--color-accent-soft); }
+@media (prefers-reduced-motion: no-preference) { .tech-dock-item { transition: background-color 150ms ease, color 150ms ease; } }
+/* docs/31: the bottom bar is for phones and tablets only (its own display rule would otherwise beat lg:hidden). */
+@media (min-width: 1024px) { .tech-dock { display: none; } }
+/* Room for the bottom bar (and the phone's safe area) under the last control of every page. */
+.workspace-main.has-dock { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+@media (min-width: 1024px) { .workspace-main.has-dock { padding-bottom: 3rem; } }
