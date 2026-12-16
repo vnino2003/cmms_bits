@@ -3,6 +3,10 @@
     {
       "source": "/api/:path*",
       "destination": "https://api-cmms.natsgo.app/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
